@@ -1,0 +1,26 @@
+@model List<MateriaPrima>
+@{ ViewData["Title"] = "Materias primas"; var adm = User.IsInRole(Roles.ADM); }
+<div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+    <h2 class="m-0">Catálogo de materias primas</h2>
+    <div class="d-flex gap-2">
+        <form method="get"><select name="linea" class="form-select" onchange="this.form.submit()" asp-items="Html.GetEnumSelectList<LineaMaterial>()"><option value="">Todas las líneas</option></select></form>
+        @if (adm) { <a asp-action="Form" class="btn btn-recicrea text-nowrap"><i class="bi bi-plus-lg me-1"></i>Nueva</a> }
+    </div>
+</div>
+<div class="tarjeta table-responsive">
+    <table class="table">
+        <thead><tr><th>Código</th><th>Nombre</th><th>Línea</th><th>Pureza mín.</th><th>Contam. máx.</th><th>Estado</th>@if (adm) { <th></th> }</tr></thead>
+        <tbody>
+            @foreach (var m in Model)
+            {
+                <tr>
+                    <td><b>@m.Codigo</b></td><td>@m.Nombre<br /><small class="text-muted">@m.Descripcion</small></td>
+                    <td><span class="etiqueta e-@m.Linea">@m.Linea.Texto()</span></td>
+                    <td>@m.PurezaMinima.ToString("0.#") %</td><td>@m.ContaminacionMaxima.ToString("0.#") %</td>
+                    <td><span class="etiqueta @(m.Activo ? "e-Activo" : "e-Inactivo")">@(m.Activo ? "Activo" : "Inactivo")</span></td>
+                    @if (adm) { <td class="text-end text-nowrap"><a asp-action="Form" asp-route-id="@m.Id" class="btn btn-sm btn-claro" title="Editar"><i class="bi bi-pencil"></i></a> <partial name="_BotonEliminar" model="m.Id" /></td> }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

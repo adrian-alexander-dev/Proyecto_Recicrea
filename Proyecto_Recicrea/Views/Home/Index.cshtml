@@ -1,0 +1,267 @@
+﻿@{
+    Layout = null;
+    var logueado = User.Identity?.IsAuthenticated == true;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recicrea · Transformar residuos en valor</title>
+    <meta name="description" content="Simula la transformación de plástico, caucho y residuos orgánicos en productos reciclados antes de invertir." />
+    <partial name="_Cabecera" />
+</head>
+<body class="landing">
+
+<nav class="navbar navbar-expand-lg landing-nav sticky-top">
+    <div class="container">
+        <a class="marca" asp-controller="Home" asp-action="Index"><span class="marca-icono"><i class="bi bi-recycle"></i></span><span><span class="reci">Reci</span>crea</span></a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menuPublico" aria-label="Abrir menú"><i class="bi bi-list fs-3"></i></button>
+        <div class="collapse navbar-collapse" id="menuPublico">
+            <ul class="navbar-nav mx-auto gap-lg-2">
+                <li class="nav-item"><a class="nav-link" href="#materiales">Materiales</a></li>
+                <li class="nav-item"><a class="nav-link" href="#proceso">Proceso</a></li>
+                <li class="nav-item"><a class="nav-link" href="#roles">Quién lo usa</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="d-flex gap-2 mt-3 mt-lg-0">
+                @if (logueado)
+                {
+                    <a class="btn btn-recicrea" asp-controller="Panel" asp-action="Index">Ir al panel <i class="bi bi-arrow-right ms-1"></i></a>
+                }
+                else
+                {
+                    <a class="btn btn-gris" asp-controller="Cuenta" asp-action="Registro">Crear cuenta</a>
+                    <a class="btn btn-recicrea" asp-controller="Cuenta" asp-action="Login">Iniciar sesión</a>
+                }
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Portada: la tesis del sistema es el cálculo, así que la portada lo muestra -->
+<header class="portada">
+    <div class="container">
+        <div class="portada-grid">
+            <div class="portada-texto">
+                <p class="sobretitulo">Plástico · Caucho · Orgánicos</p>
+                <h1>Transformar residuos <em>en valor</em></h1>
+                <p class="portada-lead">Antes de triturar un solo kilo, Recicrea te dice cuánto producto sale de un lote, cuánto se pierde en el camino y si la pieza cumple los criterios de calidad.</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-oscuro btn-lg-x" href="#proceso">Conoce el proceso</a>
+                    <a class="btn btn-gris btn-lg-x" href="#materiales">Ver materiales</a>
+                </div>
+            </div>
+
+            <section class="balance" aria-labelledby="balanceTitulo">
+                <div class="balance-cab">
+                    <h2 id="balanceTitulo">Balance de masa</h2>
+                    <span>Ejemplo</span>
+                </div>
+
+                <div class="segmentos" role="radiogroup" aria-label="Material del lote">
+                    <button type="button" role="radio" aria-checked="true" data-mat="plastico" class="activo">Plástico</button>
+                    <button type="button" role="radio" aria-checked="false" data-mat="caucho">Caucho</button>
+                    <button type="button" role="radio" aria-checked="false" data-mat="organico">Orgánico</button>
+                </div>
+
+                <div class="control">
+                    <label for="loteKg">Peso del lote</label>
+                    <output id="loteSalida" for="loteKg">100 kg</output>
+                    <input type="range" id="loteKg" min="20" max="500" step="10" value="100" />
+                </div>
+                <div class="control">
+                    <label for="pureza" id="purezaEtq">Pureza del polímero</label>
+                    <output id="purezaSalida" for="pureza">90 %</output>
+                    <input type="range" id="pureza" min="50" max="100" step="1" value="90" />
+                </div>
+
+                <div class="barra" aria-hidden="true">
+                    <span class="b-desc" id="bDesc" style="width:10%"></span>
+                    <span class="b-merma" id="bMerma" style="width:7.2%"></span>
+                    <span class="b-util" id="bUtil" style="width:82.8%"></span>
+                </div>
+                <ul class="leyenda">
+                    <li><i class="l-desc"></i><span id="etqDesc">Contaminación</span><b id="vDesc">10,0 kg</b></li>
+                    <li><i class="l-merma"></i><span id="etqMerma">Merma de proceso</span><b id="vMerma">7,2 kg</b></li>
+                    <li><i class="l-util"></i><span>Masa útil</span><b id="vUtil">82,8 kg</b></li>
+                </ul>
+
+                <div class="resultado">
+                    <div><strong id="unidades">19</strong> <span id="producto">sillas de PP</span></div>
+                    <small id="formula">⌊ 82,8 kg ÷ 4,2 kg por silla ⌋</small>
+                </div>
+                <p class="balance-nota">Coeficientes educativos. No sustituyen ensayos de laboratorio.</p>
+            </section>
+        </div>
+    </div>
+</header>
+
+<!-- Materiales -->
+<section id="materiales" class="bloque">
+    <div class="container">
+        <div class="bloque-cab">
+            <h2>Tres rutas de transformación</h2>
+            <p>Cada material entra por su propia línea, con etapas, parámetros y criterios de calidad distintos.</p>
+        </div>
+
+        <div class="rutas">
+            <article class="ruta">
+                <div class="ruta-nombre">
+                    <span class="codigos" aria-label="Códigos de resina 1, 2 y 5">♳ ♴ ♷</span>
+                    <h3>Plástico</h3>
+                    <p>PET, HDPE y PP clasificados por tipo y pureza.</p>
+                </div>
+                <ol class="etapas"><li>Clasificar</li><li>Lavar</li><li>Triturar</li><li>Moldear</li></ol>
+                <dl class="ruta-datos">
+                    <div><dt>Producto de referencia</dt><dd>Silla o maceta</dd></div>
+                    <div><dt>Se mide</dt><dd>Defectos, dimensiones, estabilidad</dd></div>
+                </dl>
+            </article>
+
+            <article class="ruta">
+                <div class="ruta-nombre">
+                    <span class="codigos codigos-gris">NFU</span>
+                    <h3>Caucho</h3>
+                    <p>Neumáticos fuera de uso con acero y fibras.</p>
+                </div>
+                <ol class="etapas"><li>Triturar</li><li>Separar acero</li><li>Granular</li><li>Prensar y curar</li></ol>
+                <dl class="ruta-datos">
+                    <div><dt>Producto de referencia</dt><dd>Baldosa de piso</dd></div>
+                    <div><dt>Se mide</dt><dd>Espesor, cohesión, dureza</dd></div>
+                </dl>
+            </article>
+
+            <article class="ruta">
+                <div class="ruta-nombre">
+                    <span class="codigos codigos-lima">C:N 30</span>
+                    <h3>Orgánicos</h3>
+                    <p>Mezcla de material húmedo (verde) y seco (marrón).</p>
+                </div>
+                <ol class="etapas"><li>Mezclar</li><li>Compostar</li><li>Airear</li><li>Madurar</li></ol>
+                <dl class="ruta-datos">
+                    <div><dt>Producto de referencia</dt><dd>Compost / abono</dd></div>
+                    <div><dt>Se mide</dt><dd>Humedad final, madurez</dd></div>
+                </dl>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- Proceso: es una secuencia real, por eso va numerado -->
+<section id="proceso" class="bloque bloque-gris">
+    <div class="container">
+        <div class="bloque-cab">
+            <h2>Del lote a la decisión</h2>
+            <p>Cada simulación guarda la versión de la receta, sus parámetros, resultados y advertencias.</p>
+        </div>
+        <ol class="linea-tiempo">
+            <li><b>Recibir el lote</b><span>Proveedor, peso, material y clasificación por pureza.</span></li>
+            <li><b>Elegir receta</b><span>Producto, insumos, proporciones y tolerancias.</span></li>
+            <li><b>Transformar</b><span>Balance de masa por etapa, mermas y subproductos.</span></li>
+            <li><b>Evaluar calidad</b><span>Cada indicador en verde, amarillo o rojo, con su causa.</span></li>
+            <li><b>Optimizar</b><span>Más unidades, menor costo o menos energía, dentro de los límites.</span></li>
+        </ol>
+    </div>
+</section>
+
+<!-- Roles -->
+<section id="roles" class="bloque">
+    <div class="container">
+        <div class="roles-grid">
+            <div class="bloque-cab mb-0">
+                <h2>Cinco roles, un mismo lote</h2>
+                <p>Cada persona ve y cambia solo lo que le toca. Un producto pasa por el analista, el gestor de calidad y el administrador antes de que un cliente lo vea.</p>
+                <a class="btn btn-recicrea mt-3" asp-controller="@(logueado ? "Productos" : "Cuenta")" asp-action="@(logueado ? "Index" : "Login")">Ver el catálogo</a>
+            </div>
+            <table class="tabla-roles">
+                <tbody>
+                    <tr><th scope="row"><span class="codigo-rol">ADM</span></th><td><b>Administrador</b><span>Usuarios, organizaciones y permisos</span></td></tr>
+                    <tr><th scope="row"><span class="codigo-rol">REC</span></th><td><b>Recepción</b><span>Proveedores, lotes y clasificación</span></td></tr>
+                    <tr><th scope="row"><span class="codigo-rol">ING</span></th><td><b>Analista de procesos</b><span>Recetas, simulación y optimización</span></td></tr>
+                    <tr><th scope="row"><span class="codigo-rol">GES</span></th><td><b>Gestor de calidad</b><span>Valida criterios y resultados</span></td></tr>
+                    <tr><th scope="row"><span class="codigo-rol">CLI</span></th><td><b>Cliente / aliado</b><span>Consulta fichas aprobadas</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="cierre">
+    <div class="container cierre-fila">
+        <h2>Registra tu primer lote</h2>
+        <div class="d-flex flex-wrap gap-2">
+            @if (logueado)
+            {
+                <a class="btn btn-verde" asp-controller="Panel" asp-action="Index">Ir al panel</a>
+            }
+            else
+            {
+                <a class="btn btn-verde" asp-controller="Cuenta" asp-action="Login">Iniciar sesión</a>
+                <a class="btn btn-claro-cta" asp-controller="Cuenta" asp-action="Registro">Crear cuenta</a>
+            }
+        </div>
+    </div>
+</section>
+
+<footer id="contacto" class="landing-pie">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-5">
+                <a class="marca" asp-controller="Home" asp-action="Index"><span class="marca-icono"><i class="bi bi-recycle"></i></span><span><span class="reci">Reci</span>crea</span></a>
+                <p class="mt-3">Orientación para recicladores y organizaciones sobre el aprovechamiento de residuos.</p>
+            </div>
+            <div class="col-6 col-md-3">
+                <h6>Plataforma</h6>
+                <a href="#materiales">Materiales</a><a href="#proceso">Proceso</a><a href="#roles">Quién lo usa</a>
+            </div>
+            <div class="col-6 col-md-4">
+                <h6>Contacto</h6>
+                <span class="dato"><i class="bi bi-mortarboard me-2"></i>Proyecto Integrador 2026</span>
+                <span class="dato"><i class="bi bi-geo-alt me-2"></i>Ecuador</span>
+            </div>
+        </div>
+        <div class="landing-pie-fin">© 2026 Recicrea · EcoTransform SOA</div>
+    </div>
+</footer>
+
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Ejemplo de balance de masa con supuestos educativos (el modelo que pide el enunciado):
+// útil = lote − descartado − merma; unidades = ⌊ útil ÷ masa por unidad ⌋
+const materiales = {
+    plastico: { pureza: 90, etqPureza: 'Pureza del polímero', desc: 'Contaminación', merma: 0.08, etqMerma: 'Merma de proceso', peso: 4.2, producto: ['silla de PP', 'sillas de PP'], unidad: 'silla' },
+    caucho:   { pureza: 70, etqPureza: 'Caucho recuperable', desc: 'Acero y fibras', merma: 0.05, etqMerma: 'Merma de prensado', peso: 4.5, producto: ['baldosa', 'baldosas'], unidad: 'baldosa' },
+    organico: { pureza: 95, etqPureza: 'Fracción compostable', desc: 'Impropios', merma: 0.50, etqMerma: 'Humedad y gases', peso: 25, producto: ['saco de compost', 'sacos de compost'], unidad: 'saco' }
+};
+let mat = 'plastico';
+const $ = id => document.getElementById(id);
+const kg = n => n.toLocaleString('es-EC', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' kg';
+
+function calcular() {
+    const m = materiales[mat], lote = +$('loteKg').value, pureza = +$('pureza').value / 100;
+    const desc = lote * (1 - pureza), merma = lote * pureza * m.merma, util = lote - desc - merma;
+    const n = Math.floor(util / m.peso);
+    $('loteSalida').textContent = lote + ' kg';
+    $('purezaSalida').textContent = $('pureza').value + ' %';
+    $('bDesc').style.width = (desc / lote * 100) + '%';
+    $('bMerma').style.width = (merma / lote * 100) + '%';
+    $('bUtil').style.width = (util / lote * 100) + '%';
+    $('vDesc').textContent = kg(desc); $('vMerma').textContent = kg(merma); $('vUtil').textContent = kg(util);
+    $('etqDesc').textContent = m.desc; $('etqMerma').textContent = m.etqMerma; $('purezaEtq').textContent = m.etqPureza;
+    $('unidades').textContent = n;
+    $('producto').textContent = m.producto[n === 1 ? 0 : 1];
+    $('formula').textContent = `⌊ ${kg(util)} ÷ ${kg(m.peso)} por ${m.unidad} ⌋`;
+}
+document.querySelectorAll('.segmentos button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.segmentos button').forEach(x => { x.classList.toggle('activo', x === b); x.setAttribute('aria-checked', x === b); });
+    mat = b.dataset.mat;
+    $('pureza').value = materiales[mat].pureza;
+    calcular();
+}));
+$('loteKg').addEventListener('input', calcular);
+$('pureza').addEventListener('input', calcular);
+calcular();
+</script>
+</body>
+</html>

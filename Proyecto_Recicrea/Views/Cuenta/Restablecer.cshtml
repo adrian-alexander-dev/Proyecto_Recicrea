@@ -1,0 +1,25 @@
+@model RestablecerVM
+@{ ViewData["Title"] = "Restablecer contraseña"; Layout = "_LayoutAcceso"; }
+<h1>Nueva contraseña</h1>
+<p class="sub">Ingrese el código que recibió en su correo y su nueva contraseña.</p>
+<form asp-action="Restablecer" method="post" novalidate>
+    <input type="hidden" asp-for="UsuarioOEmail" />
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+    <div class="mb-2">
+        <label asp-for="Codigo" class="form-label"></label>
+        <input asp-for="Codigo" class="form-control text-center fs-4" maxlength="6" inputmode="numeric" autocomplete="one-time-code" autofocus />
+        <span asp-validation-for="Codigo" class="text-danger small"></span>
+    </div>
+    <div class="mb-2">
+        <label asp-for="Password" class="form-label"></label>
+        <input asp-for="Password" class="form-control" autocomplete="new-password" />
+        <span asp-validation-for="Password" class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Confirmar" class="form-label"></label>
+        <input asp-for="Confirmar" class="form-control" autocomplete="new-password" />
+        <span asp-validation-for="Confirmar" class="text-danger small"></span>
+    </div>
+    <button class="btn btn-recicrea btn-ingresar">Cambiar contraseña</button>
+</form>
+<p class="text-center small mt-3"><a asp-action="Olvide">Solicitar otro código</a> · <a asp-action="Login">Iniciar sesión</a></p>

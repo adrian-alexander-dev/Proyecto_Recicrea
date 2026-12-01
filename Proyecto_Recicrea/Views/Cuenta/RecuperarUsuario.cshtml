@@ -1,0 +1,15 @@
+@model RecuperarUsuarioVM
+@{ ViewData["Title"] = "Recuperar usuario"; Layout = "_LayoutAcceso"; }
+<h1>Recuperar usuario</h1>
+<p class="sub">Le enviaremos su nombre de usuario al correo registrado.</p>
+<form asp-action="RecuperarUsuario" method="post" novalidate>
+    <label asp-for="Email" class="form-label"></label>
+    <div class="input-icono">
+        <i class="bi bi-envelope"></i>
+        <input asp-for="Email" class="form-control" placeholder="correo@ejemplo.com" autofocus />
+    </div>
+    <span asp-validation-for="Email" class="text-danger small"></span>
+    <div class="mb-4"></div>
+    <button class="btn btn-recicrea btn-ingresar">Enviar usuario</button>
+</form>
+<p class="text-center small mt-3"><a asp-action="Login">Volver a iniciar sesión</a></p>

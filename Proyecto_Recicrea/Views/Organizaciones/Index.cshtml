@@ -1,0 +1,22 @@
+@model List<Organizacion>
+@{ ViewData["Title"] = "Organizaciones"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="m-0">Organizaciones</h2>
+    <a asp-action="Form" class="btn btn-recicrea"><i class="bi bi-plus-lg me-1"></i>Nueva</a>
+</div>
+<div class="tarjeta table-responsive">
+    <table class="table">
+        <thead><tr><th>Nombre</th><th>RUC</th><th>Tipo</th><th>Contacto</th><th>Dirección</th><th>Estado</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var o in Model)
+            {
+                <tr>
+                    <td><b>@o.Nombre</b></td><td>@o.Ruc</td><td>@o.Tipo</td><td>@o.Telefono<br /><small class="text-muted">@o.Email</small></td><td>@o.Direccion</td>
+                    <td><span class="etiqueta @(o.Activo ? "e-Activo" : "e-Inactivo")">@(o.Activo ? "Activa" : "Inactiva")</span></td>
+                    <td class="text-end text-nowrap"><a asp-action="Form" asp-route-id="@o.Id" class="btn btn-sm btn-claro" title="Editar"><i class="bi bi-pencil"></i></a> <partial name="_BotonEliminar" model="o.Id" /></td>
+                </tr>
+            }
+            @if (Model.Count == 0) { <tr><td colspan="7" class="text-center text-muted">Sin organizaciones registradas.</td></tr> }
+        </tbody>
+    </table>
+</div>

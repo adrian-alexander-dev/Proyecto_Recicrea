@@ -1,0 +1,32 @@
+@model List<ReglaClasificacion>
+@{ ViewData["Title"] = "Clasificación"; var edita = User.IsInRole(Roles.ING) || User.IsInRole(Roles.GES); }
+<div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="m-0">Reglas de clasificación</h2>
+        <small>Según la pureza y contaminación de un lote se asigna grado, decisión y ruta de proceso.</small>
+    </div>
+    <div class="d-flex gap-2">
+        <form method="get"><select name="materiaPrimaId" class="form-select" onchange="this.form.submit()" asp-items="ViewBag.Materias"><option value="">Todas las materias</option></select></form>
+        @if (edita) { <a asp-action="Form" class="btn btn-recicrea text-nowrap"><i class="bi bi-plus-lg me-1"></i>Nueva regla</a> }
+    </div>
+</div>
+<div class="tarjeta table-responsive">
+    <table class="table">
+        <thead><tr><th>Materia</th><th>Grado</th><th>Pureza desde</th><th>Contam. hasta</th><th>Decisión</th><th>Ruta de proceso</th><th>Estado</th>@if (edita) { <th></th> }</tr></thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td><b>@r.MateriaPrima.Codigo</b> <span class="etiqueta e-@r.MateriaPrima.Linea">@r.MateriaPrima.Linea.Texto()</span></td>
+                    <td><b>@r.Grado</b></td>
+                    <td>≥ @r.PurezaDesde.ToString("0.#") %</td><td>≤ @r.ContaminacionHasta.ToString("0.#") %</td>
+                    <td><span class="etiqueta e-@r.Decision">@r.Decision.Texto()</span></td>
+                    <td>@r.RutaProceso</td>
+                    <td><span class="etiqueta @(r.Activo ? "e-Activo" : "e-Inactivo")">@(r.Activo ? "Activa" : "Inactiva")</span></td>
+                    @if (edita) { <td class="text-end text-nowrap"><a asp-action="Form" asp-route-id="@r.Id" class="btn btn-sm btn-claro" title="Editar"><i class="bi bi-pencil"></i></a> <partial name="_BotonEliminar" model="r.Id" /></td> }
+                </tr>
+            }
+            @if (Model.Count == 0) { <tr><td colspan="8" class="text-center text-muted">Sin reglas registradas.</td></tr> }
+        </tbody>
+    </table>
+</div>

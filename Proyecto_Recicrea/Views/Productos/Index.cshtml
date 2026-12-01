@@ -1,0 +1,54 @@
+@model List<Producto>
+@{
+    ViewData["Title"] = "Productos";
+    bool ing = User.IsInRole(Roles.ING), ges = User.IsInRole(Roles.GES), adm = User.IsInRole(Roles.ADM), cli = User.IsInRole(Roles.CLI);
+}
+<div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="m-0">@(cli ? "Fichas de productos aprobados" : "Productos reciclados")</h2>
+        @if (!cli) { <small>Flujo: Borrador (ING) → Validado (GES) → Habilitado (ADM). Editar un producto lo regresa a Borrador.</small> }
+    </div>
+    <div class="d-flex gap-2">
+        <form method="get"><select name="linea" class="form-select" onchange="this.form.submit()" asp-items="Html.GetEnumSelectList<LineaMaterial>()"><option value="">Todos los materiales</option></select></form>
+        @if (ing) { <a asp-action="Form" class="btn btn-recicrea text-nowrap"><i class="bi bi-plus-lg me-1"></i>Nuevo</a> }
+    </div>
+</div>
+<div class="tarjeta table-responsive">
+    <table class="table">
+        <thead><tr><th>Producto</th><th>Material</th><th>Categoría</th><th>Unidad</th><th>Peso unit.</th>@if (!cli) { <th>Estado</th><th></th> }</tr></thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td><b>@p.Nombre</b><br /><small class="text-muted">@p.Descripcion</small></td>
+                    <td><span class="etiqueta e-@p.Linea">@p.Linea.Texto()</span></td>
+                    <td>@p.Categoria</td><td>@p.Unidad</td><td>@p.PesoUnitarioKg.ToString("0.###") kg</td>
+                    @if (!cli)
+                    {
+                        <td><span class="etiqueta e-@p.Estado">@p.Estado.Texto()</span></td>
+                        <td class="text-end text-nowrap">
+                            @if (ges && p.Estado == EstadoProducto.Borrador)
+                            {
+                                <form asp-action="Validar" asp-route-id="@p.Id" method="post" class="d-inline"><button class="btn btn-sm btn-verde"><i class="bi bi-check2 me-1"></i>Validar</button></form>
+                            }
+                            @if (adm && p.Estado == EstadoProducto.Validado)
+                            {
+                                <form asp-action="Habilitar" asp-route-id="@p.Id" method="post" class="d-inline"><button class="btn btn-sm btn-recicrea"><i class="bi bi-toggle-on me-1"></i>Habilitar</button></form>
+                            }
+                            @if (adm && p.Estado != EstadoProducto.Inactivo)
+                            {
+                                <form asp-action="Inactivar" asp-route-id="@p.Id" method="post" class="d-inline"><button class="btn btn-sm btn-gris" title="Inactivar"><i class="bi bi-toggle-off"></i></button></form>
+                            }
+                            @if (ing)
+                            {
+                                <a asp-action="Form" asp-route-id="@p.Id" class="btn btn-sm btn-claro" title="Editar"><i class="bi bi-pencil"></i></a>
+                                <partial name="_BotonEliminar" model="p.Id" />
+                            }
+                        </td>
+                    }
+                </tr>
+            }
+            @if (Model.Count == 0) { <tr><td colspan="7" class="text-center text-muted">Sin productos.</td></tr> }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,38 @@
+@model List<Usuario>
+@{ ViewData["Title"] = "Usuarios"; }
+<div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+    <h2 class="m-0">Usuarios</h2>
+    <div class="d-flex gap-2">
+        <form method="get" class="d-flex gap-2"><input name="q" value="@Context.Request.Query["q"]" class="form-control" placeholder="Buscar usuario…" aria-label="Buscar por usuario, nombre o correo" title="Usuario, nombre o correo" /><button class="btn btn-claro"><i class="bi bi-search"></i></button></form>
+        <a asp-action="Form" class="btn btn-recicrea text-nowrap"><i class="bi bi-plus-lg me-1"></i>Nuevo</a>
+    </div>
+</div>
+<div class="tarjeta table-responsive">
+    <table class="table">
+        <thead><tr><th>Usuario</th><th>Nombre</th><th>Correo</th><th>Rol</th><th>Organización</th><th>Estado</th><th>Último acceso</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var u in Model)
+            {
+                var bloqueoTemporal = u.BloqueadoHasta > DateTime.UtcNow;
+                <tr>
+                    <td><b>@u.NombreUsuario</b></td><td>@u.NombreCompleto</td><td>@u.Email</td>
+                    <td><span class="badge bg-dark">@u.Rol.Codigo</span> @u.Rol.Nombre</td>
+                    <td>@u.Organizacion?.Nombre</td>
+                    <td><span class="etiqueta e-@u.Estado">@u.Estado</span> @if (bloqueoTemporal) { <i class="bi bi-hourglass-split text-danger" title="Bloqueo temporal por intentos fallidos"></i> }</td>
+                    <td><small>@u.UltimoAcceso?.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</small></td>
+                    <td class="text-end text-nowrap">
+                        <a asp-action="Form" asp-route-id="@u.Id" class="btn btn-sm btn-claro" title="Editar"><i class="bi bi-pencil"></i></a>
+                        @if (u.Estado != EstadoCuenta.Activo || bloqueoTemporal)
+                        {
+                            <form asp-action="CambiarEstado" asp-route-id="@u.Id" asp-route-estado="Activo" method="post" class="d-inline"><button class="btn btn-sm btn-recicrea" title="Activar / desbloquear"><i class="bi bi-unlock"></i></button></form>
+                        }
+                        else
+                        {
+                            <form asp-action="CambiarEstado" asp-route-id="@u.Id" asp-route-estado="Bloqueado" method="post" class="d-inline" onsubmit="return confirm('¿Bloquear a @u.NombreUsuario?');"><button class="btn btn-sm btn-outline-danger" title="Bloquear"><i class="bi bi-lock"></i></button></form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

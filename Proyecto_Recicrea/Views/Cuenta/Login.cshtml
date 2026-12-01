@@ -1,0 +1,51 @@
+@model LoginVM
+@{ ViewData["Title"] = "Iniciar sesión"; Layout = "_LayoutAcceso"; }
+<h1>Bienvenido</h1>
+<p class="sub">Ingresa tus credenciales para continuar.</p>
+<form asp-action="Login" method="post" novalidate>
+    <input type="hidden" asp-for="ReturnUrl" />
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+
+    <div class="mb-3">
+        <label asp-for="NombreUsuario" class="form-label"></label>
+        <div class="input-icono">
+            <i class="bi bi-person"></i>
+            <input asp-for="NombreUsuario" class="form-control" placeholder="Tu usuario" autocomplete="username" autofocus />
+        </div>
+        <span asp-validation-for="NombreUsuario" class="text-danger small"></span>
+    </div>
+
+    <div class="mb-3">
+        <div class="d-flex justify-content-between align-items-baseline">
+            <label asp-for="Password" class="form-label"></label>
+            <a asp-action="Olvide" class="small">¿Olvidaste tu contraseña?</a>
+        </div>
+        <div class="input-icono">
+            <i class="bi bi-lock"></i>
+            <input asp-for="Password" class="form-control" placeholder="Tu contraseña" autocomplete="current-password" />
+            <button type="button" class="ver-pass" onclick="verPass(this)" aria-label="Mostrar contraseña"><i class="bi bi-eye-slash"></i></button>
+        </div>
+        <span asp-validation-for="Password" class="text-danger small"></span>
+    </div>
+
+    <div class="form-check mb-4">
+        <input asp-for="Recordarme" class="form-check-input" />
+        <label asp-for="Recordarme" class="form-check-label small">Recuérdame durante 30 días</label>
+    </div>
+
+    <button type="submit" class="btn btn-recicrea btn-ingresar">Ingresar</button>
+</form>
+
+<div class="separador">¿No tienes cuenta?</div>
+<a asp-action="Registro" class="btn btn-gris w-100">Crear una cuenta</a>
+<p class="text-center small mt-3 mb-0"><a asp-action="RecuperarUsuario">Olvidé mi nombre de usuario</a></p>
+
+@section Scripts {
+<script>
+function verPass(btn) {
+    const i = btn.parentElement.querySelector('input');
+    i.type = i.type === 'password' ? 'text' : 'password';
+    btn.firstElementChild.className = i.type === 'password' ? 'bi bi-eye-slash' : 'bi bi-eye';
+}
+</script>
+}

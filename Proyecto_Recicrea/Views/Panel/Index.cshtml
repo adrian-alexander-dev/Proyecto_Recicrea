@@ -1,0 +1,59 @@
+@using System.Security.Claims
+@{ ViewData["Title"] = "Inicio"; bool R(params string[] r) => r.Any(User.IsInRole); }
+
+<section class="bienvenida">
+    <i class="bi bi-recycle hoja" aria-hidden="true"></i>
+    <h1>Hola, @User.FindFirstValue("NombreCompleto")</h1>
+    <p>@User.FindFirstValue("RolNombre") · Transformar residuos en valor</p>
+</section>
+
+<div class="row g-3 mb-4">
+    @if (R(Roles.REC, Roles.ADM))
+    {
+        <div class="col-sm-6 col-xl-3">
+            <a class="indicador" asp-controller="Proveedores" asp-action="Index">
+                <span class="indicador-icono i-verde"><i class="bi bi-truck"></i></span>
+                <span><span class="valor d-block">@ViewBag.Proveedores</span><span class="etq">Proveedores activos</span></span>
+            </a>
+        </div>
+    }
+    @if (R(Roles.ADM, Roles.ING, Roles.GES, Roles.REC))
+    {
+        <div class="col-sm-6 col-xl-3">
+            <a class="indicador" asp-controller="MateriasPrimas" asp-action="Index">
+                <span class="indicador-icono i-lima"><i class="bi bi-boxes"></i></span>
+                <span><span class="valor d-block">@ViewBag.Materias</span><span class="etq">Materias primas</span></span>
+            </a>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <a class="indicador" asp-controller="Clasificacion" asp-action="Index">
+                <span class="indicador-icono i-gris"><i class="bi bi-funnel"></i></span>
+                <span><span class="valor d-block">@ViewBag.Reglas</span><span class="etq">Reglas de clasificación</span></span>
+            </a>
+        </div>
+    }
+    <div class="col-sm-6 col-xl-3">
+        <a class="indicador" asp-controller="Productos" asp-action="Index">
+            <span class="indicador-icono i-oscuro"><i class="bi bi-box-seam"></i></span>
+            <span><span class="valor d-block">@ViewBag.Productos</span><span class="etq">@(R(Roles.CLI) ? "Productos aprobados" : "Productos")</span></span>
+        </a>
+    </div>
+</div>
+
+<div class="tarjeta">
+    <h5 class="mb-3">Líneas de transformación</h5>
+    <div class="lineas">
+        <div class="linea-item">
+            <span class="indicador-icono e-Plastico"><i class="bi bi-cup-straw"></i></span>
+            <div><b>Plástico</b><br /><small>Clasificación, lavado, trituración y moldeo. Producto de referencia: silla o maceta.</small></div>
+        </div>
+        <div class="linea-item">
+            <span class="indicador-icono e-Caucho"><i class="bi bi-record-circle"></i></span>
+            <div><b>Caucho</b><br /><small>Trituración, separación de acero y fibras, prensado. Producto: baldosa.</small></div>
+        </div>
+        <div class="linea-item">
+            <span class="indicador-icono e-Organico"><i class="bi bi-flower1"></i></span>
+            <div><b>Orgánicos</b><br /><small>Mezcla, compostaje por etapas y maduración. Producto: compost.</small></div>
+        </div>
+    </div>
+</div>

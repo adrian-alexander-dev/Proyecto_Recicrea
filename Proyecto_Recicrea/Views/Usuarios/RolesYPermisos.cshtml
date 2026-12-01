@@ -1,0 +1,31 @@
+@model List<Rol>
+@{
+    ViewData["Title"] = "Roles y permisos";
+    // Matriz de permisos implementada (primer bimestre), según el enunciado.
+    var filas = new (string Modulo, string ADM, string REC, string ING, string GES, string CLI)[]
+    {
+        ("01 Usuarios y organizaciones", "CRUD", "Perfil propio", "Perfil propio", "Perfil propio", "Perfil propio"),
+        ("02 Proveedores", "CRUD", "CRUD", "—", "—", "—"),
+        ("03 Materias primas (catálogo)", "CRUD", "Consultar", "Consultar", "Consultar", "—"),
+        ("03 Reglas de clasificación", "Consultar", "Consultar", "CRUD", "CRUD", "—"),
+        ("05 Productos", "Habilitar / inactivar", "—", "CRUD", "Validar", "Fichas habilitadas"),
+    };
+}
+<h2>Roles y permisos</h2>
+<div class="row g-3 mb-4">
+    @foreach (var r in Model)
+    {
+        <div class="col-md-4 col-lg"><div class="tarjeta h-100 p-3"><span class="badge bg-dark">@r.Codigo</span><h5 class="mt-2 mb-1">@r.Nombre</h5><small>@r.Descripcion</small></div></div>
+    }
+</div>
+<div class="tarjeta table-responsive">
+    <table class="table">
+        <thead><tr><th>Módulo</th><th>ADM</th><th>REC</th><th>ING</th><th>GES</th><th>CLI</th></tr></thead>
+        <tbody>
+            @foreach (var f in filas)
+            {
+                <tr><td><b>@f.Modulo</b></td><td>@f.ADM</td><td>@f.REC</td><td>@f.ING</td><td>@f.GES</td><td>@f.CLI</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

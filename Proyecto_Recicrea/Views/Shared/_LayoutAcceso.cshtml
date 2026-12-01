@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · Recicrea</title>
+    <partial name="_Cabecera" />
+</head>
+<body>
+    <div class="acceso">
+        <section class="acceso-panel">
+            <a class="marca" asp-controller="Home" asp-action="Index"><span class="marca-icono"><i class="bi bi-recycle"></i></span><span><span class="reci">Reci</span>crea</span></a>
+
+            <div>
+                <h2>Transformar residuos <span>en valor</span></h2>
+                <p class="lead">Simula la transformación de residuos, estima costos y calidad, y compara escenarios antes de invertir en una prueba real.</p>
+                <div class="acceso-lineas">
+                    <div class="acceso-linea"><i class="bi bi-cup-straw"></i><div><b>Plástico</b><small>Sillas, mesas y macetas recicladas</small></div></div>
+                    <div class="acceso-linea"><i class="bi bi-record-circle"></i><div><b>Caucho</b><small>Baldosas a partir de neumáticos</small></div></div>
+                    <div class="acceso-linea"><i class="bi bi-flower1"></i><div><b>Orgánicos</b><small>Compost y abono por etapas</small></div></div>
+                </div>
+            </div>
+
+            <div class="acceso-pie">© 2026 Recicrea · EcoTransform SOA</div>
+        </section>
+
+        <section class="acceso-form">
+            <div class="acceso-caja">
+                <a class="marca marca-movil" asp-controller="Home" asp-action="Index"><span class="marca-icono"><i class="bi bi-recycle"></i></span><span><span class="reci">Reci</span>crea</span></a>
+                <partial name="_Alertas" />
+                @RenderBody()
+                <p class="acceso-seguro"><i class="bi bi-shield-lock me-1"></i>Acceso por roles · cada ingreso queda registrado</p>
+            </div>
+        </section>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

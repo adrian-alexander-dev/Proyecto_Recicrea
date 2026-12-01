@@ -1,0 +1,18 @@
+@model List<RegistroAcceso>
+@{ ViewData["Title"] = "Registro de accesos"; }
+<h2>Registro de accesos <small class="fs-6 text-muted">(últimos 200)</small></h2>
+<div class="tarjeta table-responsive">
+    <table class="table table-sm">
+        <thead><tr><th>Fecha</th><th>Usuario ingresado</th><th>Evento</th><th>Resultado</th><th>IP</th></tr></thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.Fecha.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss")</td><td>@r.UsuarioIngresado</td><td>@r.Evento</td>
+                    <td>@if (r.Exitoso) { <span class="etiqueta e-Activo">Éxito</span> } else { <span class="etiqueta e-Bloqueado">Fallido</span> }</td>
+                    <td><small>@r.Ip</small></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
