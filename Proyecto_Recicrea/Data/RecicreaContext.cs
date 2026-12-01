@@ -76,6 +76,23 @@ public class RecicreaContext(DbContextOptions<RecicreaContext> options) : DbCont
     public DbSet<ValorIndicador> ValoresIndicador => Set<ValorIndicador>();
     public DbSet<Reporte> Reportes => Set<Reporte>();
 
+    static readonly Dictionary<Type, string> Esquemas = new (string Esquema, Type[] Tipos)[]
+    {
+        ("seguridad", [typeof(Usuario), typeof(Rol), typeof(CodigoRecuperacion), typeof(RegistroAcceso), typeof(Permiso), typeof(RolPermiso)]),
+        ("admin", [typeof(Organizacion), typeof(ParametroSistema)]),
+        ("proveedores", [typeof(Proveedor), typeof(ContactoProveedor), typeof(Recepcion), typeof(DetalleRecepcion), typeof(ComprobanteEntrega)]),
+        ("clasificacion", [typeof(MateriaPrima), typeof(ReglaClasificacion), typeof(TipoContaminante), typeof(RutaProceso), typeof(Caracterizacion), typeof(DetalleCaracterizacion), typeof(ClasificacionLote)]),
+        ("inventario", [typeof(Almacen), typeof(Lote), typeof(EvidenciaLote), typeof(TipoMovimiento), typeof(MovimientoInventario), typeof(ReservaMaterial), typeof(PerdidaMaterial)]),
+        ("productos", [typeof(Producto), typeof(CategoriaProducto), typeof(UnidadMedida), typeof(Insumo), typeof(Receta), typeof(VersionReceta), typeof(InsumoReceta), typeof(EtapaReceta), typeof(ParametroEtapa), typeof(CriterioCalidad), typeof(RequisitoFabricacion)]),
+        ("simulacion", [typeof(Simulacion), typeof(LoteSimulacion), typeof(ResultadoEtapa), typeof(Subproducto), typeof(AdvertenciaSimulacion), typeof(VariableProceso), typeof(MedicionProceso)]),
+        ("calidad", [typeof(TipoDefecto), typeof(ControlCalidad), typeof(ResultadoIndicador), typeof(DefectoEstimado)]),
+        ("costos", [typeof(TipoRecurso), typeof(TarifaRecurso), typeof(ConsumoRecurso), typeof(RegistroCosto)]),
+        ("produccion", [typeof(Equipo), typeof(OrdenProduccion), typeof(HistorialEstadoOrden)]),
+        ("optimizacion", [typeof(Optimizacion), typeof(RestriccionOptimizacion), typeof(Escenario), typeof(ParametroEscenario), typeof(ComparacionEscenario)]),
+        ("trazabilidad", [typeof(TrazaLote), typeof(IndicadorAmbiental), typeof(ResultadoImpacto)]),
+        ("reportes", [typeof(IndicadorAnalitico), typeof(ValorIndicador), typeof(Reporte)]),
+    }.SelectMany(g => g.Tipos.Select(t => (t, g.Esquema))).ToDictionary(x => x.t, x => x.Esquema);
+
     protected override void ConfigureConventions(ModelConfigurationBuilder c) =>
         c.Properties<LineaMaterial>().HaveConversion<string>().HaveMaxLength(15);
 
@@ -112,6 +129,11 @@ public class RecicreaContext(DbContextOptions<RecicreaContext> options) : DbCont
         // Sin borrados en cascada: SQL Server rechaza rutas múltiples y la trazabilidad no debe perderse.
         foreach (var fk in b.Model.GetEntityTypes().SelectMany(t => t.GetForeignKeys()))
             fk.DeleteBehavior = DeleteBehavior.Restrict;
+
+        // Un esquema de SQL Server por módulo (seguridad.Usuarios, inventario.Lotes...).
+        foreach (var t in b.Model.GetEntityTypes())
+            t.SetSchema(Esquemas.TryGetValue(t.ClrType, out var s) ? s
+                : throw new InvalidOperationException($"La entidad {t.ClrType.Name} no tiene esquema asignado en RecicreaContext.Esquemas."));
 
         b.Entity<Rol>().HasData(
             new Rol { Id = 1, Codigo = Models.Roles.ADM, Nombre = "Administrador", Descripcion = "Usuarios, organizaciones, permisos y configuración general" },

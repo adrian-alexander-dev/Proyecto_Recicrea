@@ -47,7 +47,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("SimulacionId");
 
-                    b.ToTable("AdvertenciasSimulacion");
+                    b.ToTable("AdvertenciasSimulacion", "simulacion");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.Almacen", b =>
@@ -73,7 +73,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Almacenes");
+                    b.ToTable("Almacenes", "inventario");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.Caracterizacion", b =>
@@ -106,7 +106,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("LoteId");
 
-                    b.ToTable("Caracterizaciones");
+                    b.ToTable("Caracterizaciones", "clasificacion");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.CategoriaProducto", b =>
@@ -124,7 +124,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("CategoriasProducto");
+                    b.ToTable("CategoriasProducto", "productos");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.ClasificacionLote", b =>
@@ -160,7 +160,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("RutaProcesoId");
 
-                    b.ToTable("ClasificacionesLote");
+                    b.ToTable("ClasificacionesLote", "clasificacion");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.CodigoRecuperacion", b =>
@@ -191,7 +191,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("UsuarioId");
 
-                    b.ToTable("CodigosRecuperacion");
+                    b.ToTable("CodigosRecuperacion", "seguridad");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.ComparacionEscenario", b =>
@@ -226,7 +226,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("EscenarioComparadoId");
 
-                    b.ToTable("ComparacionesEscenario");
+                    b.ToTable("ComparacionesEscenario", "optimizacion");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.ComprobanteEntrega", b =>
@@ -256,7 +256,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("RecepcionId");
 
-                    b.ToTable("ComprobantesEntrega");
+                    b.ToTable("ComprobantesEntrega", "proveedores");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.ConsumoRecurso", b =>
@@ -283,7 +283,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("TipoRecursoId");
 
-                    b.ToTable("ConsumosRecurso");
+                    b.ToTable("ConsumosRecurso", "costos");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.ContactoProveedor", b =>
@@ -318,7 +318,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("ProveedorId");
 
-                    b.ToTable("ContactosProveedor");
+                    b.ToTable("ContactosProveedor", "proveedores");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.ControlCalidad", b =>
@@ -351,7 +351,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("UsuarioValidaId");
 
-                    b.ToTable("ControlesCalidad");
+                    b.ToTable("ControlesCalidad", "calidad");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.CriterioCalidad", b =>
@@ -391,7 +391,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("ProductoId");
 
-                    b.ToTable("CriteriosCalidad");
+                    b.ToTable("CriteriosCalidad", "productos");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.DefectoEstimado", b =>
@@ -417,7 +417,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("TipoDefectoId");
 
-                    b.ToTable("DefectosEstimados");
+                    b.ToTable("DefectosEstimados", "calidad");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.DetalleCaracterizacion", b =>
@@ -444,7 +444,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("TipoContaminanteId");
 
-                    b.ToTable("DetallesCaracterizacion");
+                    b.ToTable("DetallesCaracterizacion", "clasificacion");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.DetalleRecepcion", b =>
@@ -471,7 +471,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("RecepcionId");
 
-                    b.ToTable("DetallesRecepcion");
+                    b.ToTable("DetallesRecepcion", "proveedores");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.Equipo", b =>
@@ -498,7 +498,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Equipos");
+                    b.ToTable("Equipos", "produccion");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.Escenario", b =>
@@ -547,7 +547,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("SimulacionId");
 
-                    b.ToTable("Escenarios");
+                    b.ToTable("Escenarios", "optimizacion");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.EtapaReceta", b =>
@@ -581,7 +581,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("VersionRecetaId");
 
-                    b.ToTable("EtapasReceta");
+                    b.ToTable("EtapasReceta", "productos");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.EvidenciaLote", b =>
@@ -608,7 +608,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("LoteId");
 
-                    b.ToTable("EvidenciasLote");
+                    b.ToTable("EvidenciasLote", "inventario");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.HistorialEstadoOrden", b =>
@@ -639,7 +639,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("UsuarioId");
 
-                    b.ToTable("HistorialEstadosOrden");
+                    b.ToTable("HistorialEstadosOrden", "produccion");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.IndicadorAmbiental", b =>
@@ -666,7 +666,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("IndicadoresAmbientales");
+                    b.ToTable("IndicadoresAmbientales", "trazabilidad");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.IndicadorAnalitico", b =>
@@ -688,7 +688,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("IndicadoresAnaliticos");
+                    b.ToTable("IndicadoresAnaliticos", "reportes");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.Insumo", b =>
@@ -715,7 +715,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("UnidadMedidaId");
 
-                    b.ToTable("Insumos");
+                    b.ToTable("Insumos", "productos");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.InsumoReceta", b =>
@@ -747,7 +747,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("VersionRecetaId");
 
-                    b.ToTable("InsumosReceta");
+                    b.ToTable("InsumosReceta", "productos");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.Lote", b =>
@@ -803,7 +803,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("MateriaPrimaId");
 
-                    b.ToTable("Lotes");
+                    b.ToTable("Lotes", "inventario");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.LoteSimulacion", b =>
@@ -830,7 +830,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("SimulacionId");
 
-                    b.ToTable("LotesSimulacion");
+                    b.ToTable("LotesSimulacion", "simulacion");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.MateriaPrima", b =>
@@ -876,7 +876,7 @@ namespace Proyecto_Recicrea.Migrations
                     b.HasIndex("Codigo")
                         .IsUnique();
 
-                    b.ToTable("MateriasPrimas");
+                    b.ToTable("MateriasPrimas", "clasificacion");
 
                     b.HasData(
                         new
@@ -974,7 +974,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("VariableProcesoId");
 
-                    b.ToTable("MedicionesProceso");
+                    b.ToTable("MedicionesProceso", "simulacion");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.MovimientoInventario", b =>
@@ -1013,7 +1013,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("UsuarioId");
 
-                    b.ToTable("MovimientosInventario");
+                    b.ToTable("MovimientosInventario", "inventario");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.Optimizacion", b =>
@@ -1051,7 +1051,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("SimulacionBaseId");
 
-                    b.ToTable("Optimizaciones");
+                    b.ToTable("Optimizaciones", "optimizacion");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.OrdenProduccion", b =>
@@ -1098,7 +1098,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("VersionRecetaId");
 
-                    b.ToTable("OrdenesProduccion");
+                    b.ToTable("OrdenesProduccion", "produccion");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.Organizacion", b =>
@@ -1140,7 +1140,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Organizaciones");
+                    b.ToTable("Organizaciones", "admin");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.ParametroEscenario", b =>
@@ -1167,7 +1167,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("ParametroEtapaId");
 
-                    b.ToTable("ParametrosEscenario");
+                    b.ToTable("ParametrosEscenario", "optimizacion");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.ParametroEtapa", b =>
@@ -1211,7 +1211,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("EtapaRecetaId");
 
-                    b.ToTable("ParametrosEtapa");
+                    b.ToTable("ParametrosEtapa", "productos");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.ParametroSistema", b =>
@@ -1241,7 +1241,7 @@ namespace Proyecto_Recicrea.Migrations
                     b.HasIndex("Clave")
                         .IsUnique();
 
-                    b.ToTable("ParametrosSistema");
+                    b.ToTable("ParametrosSistema", "admin");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.PerdidaMaterial", b =>
@@ -1271,7 +1271,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("LoteId");
 
-                    b.ToTable("PerdidasMaterial");
+                    b.ToTable("PerdidasMaterial", "inventario");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.Permiso", b =>
@@ -1302,7 +1302,7 @@ namespace Proyecto_Recicrea.Migrations
                     b.HasIndex("Codigo")
                         .IsUnique();
 
-                    b.ToTable("Permisos");
+                    b.ToTable("Permisos", "seguridad");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.Producto", b =>
@@ -1351,7 +1351,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Productos");
+                    b.ToTable("Productos", "productos");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.Proveedor", b =>
@@ -1413,7 +1413,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("OrganizacionId");
 
-                    b.ToTable("Proveedores");
+                    b.ToTable("Proveedores", "proveedores");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.Recepcion", b =>
@@ -1452,7 +1452,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("UsuarioId");
 
-                    b.ToTable("Recepciones");
+                    b.ToTable("Recepciones", "proveedores");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.Receta", b =>
@@ -1480,7 +1480,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("ProductoId");
 
-                    b.ToTable("Recetas");
+                    b.ToTable("Recetas", "productos");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.RegistroAcceso", b =>
@@ -1516,7 +1516,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("RegistrosAcceso");
+                    b.ToTable("RegistrosAcceso", "seguridad");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.RegistroCosto", b =>
@@ -1547,7 +1547,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("SimulacionId");
 
-                    b.ToTable("RegistrosCosto");
+                    b.ToTable("RegistrosCosto", "costos");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.ReglaClasificacion", b =>
@@ -1590,7 +1590,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("MateriaPrimaId");
 
-                    b.ToTable("ReglasClasificacion");
+                    b.ToTable("ReglasClasificacion", "clasificacion");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.Reporte", b =>
@@ -1631,7 +1631,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("UsuarioId");
 
-                    b.ToTable("Reportes");
+                    b.ToTable("Reportes", "reportes");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.RequisitoFabricacion", b =>
@@ -1654,7 +1654,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("ProductoId");
 
-                    b.ToTable("RequisitosFabricacion");
+                    b.ToTable("RequisitosFabricacion", "productos");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.ReservaMaterial", b =>
@@ -1684,7 +1684,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("OrdenProduccionId");
 
-                    b.ToTable("ReservasMaterial");
+                    b.ToTable("ReservasMaterial", "inventario");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.RestriccionOptimizacion", b =>
@@ -1719,7 +1719,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("OptimizacionId");
 
-                    b.ToTable("RestriccionesOptimizacion");
+                    b.ToTable("RestriccionesOptimizacion", "optimizacion");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.ResultadoEtapa", b =>
@@ -1758,7 +1758,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("SimulacionId");
 
-                    b.ToTable("ResultadosEtapa");
+                    b.ToTable("ResultadosEtapa", "simulacion");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.ResultadoImpacto", b =>
@@ -1785,7 +1785,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("SimulacionId");
 
-                    b.ToTable("ResultadosImpacto");
+                    b.ToTable("ResultadosImpacto", "trazabilidad");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.ResultadoIndicador", b =>
@@ -1821,7 +1821,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("CriterioCalidadId");
 
-                    b.ToTable("ResultadosIndicador");
+                    b.ToTable("ResultadosIndicador", "calidad");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.Rol", b =>
@@ -1851,7 +1851,7 @@ namespace Proyecto_Recicrea.Migrations
                     b.HasIndex("Codigo")
                         .IsUnique();
 
-                    b.ToTable("Roles");
+                    b.ToTable("Roles", "seguridad");
 
                     b.HasData(
                         new
@@ -1911,7 +1911,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("RolId");
 
-                    b.ToTable("RolesPermisos");
+                    b.ToTable("RolesPermisos", "seguridad");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.RutaProceso", b =>
@@ -1938,7 +1938,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("RutasProceso");
+                    b.ToTable("RutasProceso", "clasificacion");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.Simulacion", b =>
@@ -1985,7 +1985,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("VersionRecetaId");
 
-                    b.ToTable("Simulaciones");
+                    b.ToTable("Simulaciones", "simulacion");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.Subproducto", b =>
@@ -2012,7 +2012,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("SimulacionId");
 
-                    b.ToTable("Subproductos");
+                    b.ToTable("Subproductos", "simulacion");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.TarifaRecurso", b =>
@@ -2037,7 +2037,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("TipoRecursoId");
 
-                    b.ToTable("TarifasRecurso");
+                    b.ToTable("TarifasRecurso", "costos");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.TipoContaminante", b =>
@@ -2060,7 +2060,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("TiposContaminante");
+                    b.ToTable("TiposContaminante", "clasificacion");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.TipoDefecto", b =>
@@ -2082,7 +2082,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("TiposDefecto");
+                    b.ToTable("TiposDefecto", "calidad");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.TipoMovimiento", b =>
@@ -2103,7 +2103,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("TiposMovimiento");
+                    b.ToTable("TiposMovimiento", "inventario");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.TipoRecurso", b =>
@@ -2126,7 +2126,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("TiposRecurso");
+                    b.ToTable("TiposRecurso", "costos");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.TrazaLote", b =>
@@ -2157,7 +2157,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("SimulacionId");
 
-                    b.ToTable("TrazasLote");
+                    b.ToTable("TrazasLote", "trazabilidad");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.UnidadMedida", b =>
@@ -2180,7 +2180,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("UnidadesMedida");
+                    b.ToTable("UnidadesMedida", "productos");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.Usuario", b =>
@@ -2245,7 +2245,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("RolId");
 
-                    b.ToTable("Usuarios");
+                    b.ToTable("Usuarios", "seguridad");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.ValorIndicador", b =>
@@ -2270,7 +2270,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("IndicadorAnaliticoId");
 
-                    b.ToTable("ValoresIndicador");
+                    b.ToTable("ValoresIndicador", "reportes");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.VariableProceso", b =>
@@ -2298,7 +2298,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("VariablesProceso");
+                    b.ToTable("VariablesProceso", "simulacion");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.VersionReceta", b =>
@@ -2334,7 +2334,7 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasIndex("UsuarioId");
 
-                    b.ToTable("VersionesReceta");
+                    b.ToTable("VersionesReceta", "productos");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.AdvertenciaSimulacion", b =>

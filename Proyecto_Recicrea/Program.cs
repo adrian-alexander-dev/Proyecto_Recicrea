@@ -6,7 +6,6 @@ using Proyecto_Recicrea.Data;
 using Proyecto_Recicrea.Models;
 using Proyecto_Recicrea.Services;
 
-// Español, pero con punto decimal: los <input type="number"> envían "90.5".
 var cultura = (System.Globalization.CultureInfo)System.Globalization.CultureInfo.GetCultureInfo("es-EC").Clone();
 cultura.NumberFormat.NumberDecimalSeparator = ".";
 cultura.NumberFormat.NumberGroupSeparator = ",";
