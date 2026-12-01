@@ -67,7 +67,8 @@ public class CuentaController(RecicreaContext db, CorreoService correo) : Contro
         Registrar(UsuarioId(), User.Identity!.Name ?? "", "Logout", true);
         await db.SaveChangesAsync();
         await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-        return RedirectToAction("Index", "Home");
+        TempData["Ok"] = "Sesión cerrada correctamente.";
+        return RedirectToAction(nameof(Login));
     }
 
     // ---------- Registro (crea cuenta CLI; ADM puede cambiar el rol) ----------
@@ -108,8 +109,12 @@ public class CuentaController(RecicreaContext db, CorreoService correo) : Contro
             db.CodigosRecuperacion.Add(new CodigoRecuperacion { UsuarioId = u.Id, CodigoHash = Hash(codigo), Expira = DateTime.UtcNow + VigenciaCodigo });
             Registrar(u.Id, clave, "SolicitudCodigo", true);
             await db.SaveChangesAsync();
-            await correo.EnviarAsync(u.Email, "Recicrea · Código para restablecer su contraseña",
-                $"<p>Hola {u.NombreCompleto},</p><p>Su código es: <b style='font-size:22px'>{codigo}</b></p><p>Vence en {VigenciaCodigo.TotalMinutes} minutos. Si no lo solicitó, ignore este correo.</p>");
+            if (!await correo.EnviarAsync(u.Email, "Recicrea · Código para restablecer su contraseña",
+                $"<p>Hola {u.NombreCompleto},</p><p>Su código es: <b style='font-size:22px'>{codigo}</b></p><p>Vence en {VigenciaCodigo.TotalMinutes} minutos. Si no lo solicitó, ignore este correo.</p>"))
+            {
+                ModelState.AddModelError("", "No se pudo enviar el correo en este momento. Intente más tarde.");
+                return View(vm);
+            }
         }
         // Mismo mensaje exista o no la cuenta, para no revelar usuarios registrados.
         TempData["Ok"] = "Si la cuenta existe, enviamos un código a su correo registrado.";
@@ -163,8 +168,12 @@ public class CuentaController(RecicreaContext db, CorreoService correo) : Contro
         {
             Registrar(u.Id, vm.Email, "RecuperarUsuario", true);
             await db.SaveChangesAsync();
-            await correo.EnviarAsync(u.Email, "Recicrea · Su nombre de usuario",
-                $"<p>Hola {u.NombreCompleto},</p><p>Su nombre de usuario es: <b>{u.NombreUsuario}</b></p>");
+            if (!await correo.EnviarAsync(u.Email, "Recicrea · Su nombre de usuario",
+                $"<p>Hola {u.NombreCompleto},</p><p>Su nombre de usuario es: <b>{u.NombreUsuario}</b></p>"))
+            {
+                ModelState.AddModelError("", "No se pudo enviar el correo en este momento. Intente más tarde.");
+                return View(vm);
+            }
         }
         TempData["Ok"] = "Si el correo está registrado, le enviamos su nombre de usuario.";
         return RedirectToAction(nameof(Login));

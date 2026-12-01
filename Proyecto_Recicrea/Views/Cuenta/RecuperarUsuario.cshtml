@@ -3,6 +3,7 @@
 <h1>Recuperar usuario</h1>
 <p class="sub">Le enviaremos su nombre de usuario al correo registrado.</p>
 <form asp-action="RecuperarUsuario" method="post" novalidate>
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
     <label asp-for="Email" class="form-label"></label>
     <div class="input-icono">
         <i class="bi bi-envelope"></i>

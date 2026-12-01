@@ -132,18 +132,32 @@ public class RecicreaContext(DbContextOptions<RecicreaContext> options) : DbCont
     // Crea el administrador inicial si no existe ningún usuario.
     public static void SembrarAdmin(RecicreaContext db, IConfiguration cfg)
     {
-        if (db.Usuarios.Any()) return;
+        var hasher = new PasswordHasher<Usuario>();
         var pass = cfg["Seed:AdminPassword"];
-        if (string.IsNullOrWhiteSpace(pass)) return;
-        var admin = new Usuario
+        if (!db.Usuarios.Any() && !string.IsNullOrWhiteSpace(pass))
         {
-            NombreUsuario = cfg["Seed:AdminUsuario"] ?? "admin",
-            NombreCompleto = "Administrador Recicrea",
-            Email = cfg["Seed:AdminEmail"] ?? "admin@recicrea.local",
-            RolId = 1
-        };
-        admin.PasswordHash = new PasswordHasher<Usuario>().HashPassword(admin, pass);
-        db.Usuarios.Add(admin);
+            var admin = new Usuario
+            {
+                NombreUsuario = cfg["Seed:AdminUsuario"] ?? "admin",
+                NombreCompleto = "Administrador Recicrea",
+                Email = cfg["Seed:AdminEmail"] ?? "admin@recicrea.local",
+                RolId = 1
+            };
+            admin.PasswordHash = hasher.HashPassword(admin, pass);
+            db.Usuarios.Add(admin);
+        }
+
+        // Cuentas de prueba por rol (solo existen en appsettings.Development.json). Se crean si aún no existen.
+        foreach (var s in cfg.GetSection("Seed:Usuarios").GetChildren())
+        {
+            string usuario = s["Usuario"] ?? "", clave = s["Password"] ?? "", rol = s["Rol"] ?? "";
+            if (usuario == "" || clave == "" || db.Usuarios.Any(u => u.NombreUsuario == usuario)) continue;
+            var r = db.Roles.FirstOrDefault(x => x.Codigo == rol);
+            if (r == null) continue;
+            var u = new Usuario { NombreUsuario = usuario, NombreCompleto = s["Nombre"] ?? usuario, Email = s["Email"] ?? $"{usuario}@recicrea.local", RolId = r.Id };
+            u.PasswordHash = hasher.HashPassword(u, clave);
+            db.Usuarios.Add(u);
+        }
         db.SaveChanges();
     }
 }
