@@ -124,7 +124,37 @@ namespace Proyecto_Recicrea.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Nombre")
+                        .IsUnique();
+
                     b.ToTable("CategoriasProducto", "productos");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Nombre = "Mobiliario"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Nombre = "Jardinería"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Nombre = "Pisos y revestimientos"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Nombre = "Abono"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Nombre = "Construcción"
+                        });
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.ClasificacionLote", b =>
@@ -1313,10 +1343,8 @@ namespace Proyecto_Recicrea.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Categoria")
-                        .IsRequired()
-                        .HasMaxLength(60)
-                        .HasColumnType("nvarchar(60)");
+                    b.Property<int>("CategoriaProductoId")
+                        .HasColumnType("int");
 
                     b.Property<string>("Descripcion")
                         .HasMaxLength(500)
@@ -1350,6 +1378,8 @@ namespace Proyecto_Recicrea.Migrations
                         .HasColumnType("nvarchar(20)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CategoriaProductoId");
 
                     b.ToTable("Productos", "productos");
                 });
@@ -2811,6 +2841,17 @@ namespace Proyecto_Recicrea.Migrations
                         .IsRequired();
 
                     b.Navigation("Lote");
+                });
+
+            modelBuilder.Entity("Proyecto_Recicrea.Models.Producto", b =>
+                {
+                    b.HasOne("Proyecto_Recicrea.Models.CategoriaProducto", "CategoriaProducto")
+                        .WithMany()
+                        .HasForeignKey("CategoriaProductoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("CategoriaProducto");
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.Proveedor", b =>

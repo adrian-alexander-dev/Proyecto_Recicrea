@@ -142,6 +142,14 @@ public class RecicreaContext(DbContextOptions<RecicreaContext> options) : DbCont
             new Rol { Id = 4, Codigo = Models.Roles.GES, Nombre = "Gestor ambiental/calidad", Descripcion = "Revisa supuestos, criterios y resultados" },
             new Rol { Id = 5, Codigo = Models.Roles.CLI, Nombre = "Cliente/aliado", Descripcion = "Consulta fichas y resultados aprobados" });
 
+        b.Entity<CategoriaProducto>().HasIndex(c => c.Nombre).IsUnique();
+        b.Entity<CategoriaProducto>().HasData(
+            new CategoriaProducto { Id = 1, Nombre = "Mobiliario" },
+            new CategoriaProducto { Id = 2, Nombre = "Jardinería" },
+            new CategoriaProducto { Id = 3, Nombre = "Pisos y revestimientos" },
+            new CategoriaProducto { Id = 4, Nombre = "Abono" },
+            new CategoriaProducto { Id = 5, Nombre = "Construcción" });
+
         b.Entity<MateriaPrima>().HasData(
             new MateriaPrima { Id = 1, Codigo = "PET", Nombre = "Tereftalato de polietileno", Linea = LineaMaterial.Plastico, PurezaMinima = 90, ContaminacionMaxima = 5, Descripcion = "Botellas y envases transparentes" },
             new MateriaPrima { Id = 2, Codigo = "HDPE", Nombre = "Polietileno de alta densidad", Linea = LineaMaterial.Plastico, PurezaMinima = 88, ContaminacionMaxima = 6, Descripcion = "Envases de detergente, tapas" },

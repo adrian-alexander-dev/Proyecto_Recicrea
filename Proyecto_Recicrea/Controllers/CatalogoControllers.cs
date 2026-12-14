@@ -146,19 +146,24 @@ public class ProductosController(RecicreaContext db) : CrudController(db)
     public async Task<IActionResult> Index(LineaMaterial? linea)
     {
         var soloHabilitados = User.IsInRole(Roles.CLI);
-        return View(await Db.Productos
+        return View(await Db.Productos.Include(p => p.CategoriaProducto)
             .Where(p => (!soloHabilitados || p.Estado == EstadoProducto.Habilitado) && (linea == null || p.Linea == linea))
             .OrderBy(p => p.Linea).ThenBy(p => p.Nombre).ToListAsync());
     }
 
     [Authorize(Roles = Roles.ING)]
-    public async Task<IActionResult> Form(int? id) =>
-        await VistaForm<Producto>(id);
+    public async Task<IActionResult> Form(int? id)
+    {
+        await Listas();
+        return await VistaForm<Producto>(id);
+    }
 
     [Authorize(Roles = Roles.ING), HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Form(Producto p)
     {
-        if (!ModelState.IsValid) return View(p);
+        if (!await Db.CategoriasProducto.AnyAsync(c => c.Id == p.CategoriaProductoId))
+            ModelState.AddModelError(nameof(p.CategoriaProductoId), "Seleccione una categoría válida");
+        if (!ModelState.IsValid) { await Listas(); return View(p); }
         if (p.Id == 0) { p.Estado = EstadoProducto.Borrador; Db.Add(p); }
         else
         {
@@ -186,14 +191,20 @@ public class ProductosController(RecicreaContext db) : CrudController(db)
     [Authorize(Roles = Roles.ADM), HttpPost, ValidateAntiForgeryToken]
     public Task<IActionResult> Inactivar(int id) => CambiarEstado(id, null, EstadoProducto.Inactivo);
 
+    // Reactivar no salta la revisión: vuelve a Borrador y pasa otra vez por GES y ADM.
+    [Authorize(Roles = Roles.ADM), HttpPost, ValidateAntiForgeryToken]
+    public Task<IActionResult> Reactivar(int id) => CambiarEstado(id, EstadoProducto.Inactivo, EstadoProducto.Borrador);
+
     async Task<IActionResult> CambiarEstado(int id, EstadoProducto? desde, EstadoProducto hacia)
     {
         var p = await Db.Productos.FindAsync(id);
         if (p == null) return NotFound();
         if (desde != null && p.Estado != desde) TempData["Error"] = $"El producto debe estar en estado {desde} para pasar a {hacia}.";
-        else { p.Estado = hacia; await Db.SaveChangesAsync(); TempData["Ok"] = $"Producto en estado {hacia}."; }
+        else { p.Estado = hacia; await Db.SaveChangesAsync(); TempData["Ok"] = $"Producto en estado {hacia.Texto()}."; }
         return RedirectToAction(nameof(Index));
     }
+
+    async Task Listas() => ViewBag.Categorias = new SelectList(await Db.CategoriasProducto.OrderBy(c => c.Nombre).ToListAsync(), "Id", "Nombre");
 }
 
 // Módulo 01 · Organizaciones — ADM: CRUD.

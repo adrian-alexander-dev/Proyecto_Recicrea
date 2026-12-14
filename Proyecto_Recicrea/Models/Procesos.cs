@@ -51,7 +51,7 @@ public class Recepcion
     public int UsuarioId { get; set; }                 // REC que recibe
     public Usuario Usuario { get; set; } = null!;
     public DateTime Fecha { get; set; } = DateTime.UtcNow;
-    public decimal PesoTotalKg { get; set; }
+    [Range(0.001, 9999999)] public decimal PesoTotalKg { get; set; }
     [StringLength(300)] public string? Observacion { get; set; }
 }
 
@@ -62,7 +62,7 @@ public class DetalleRecepcion
     public Recepcion Recepcion { get; set; } = null!;
     public int MateriaPrimaId { get; set; }
     public MateriaPrima MateriaPrima { get; set; } = null!;
-    public decimal PesoKg { get; set; }
+    [Range(0.001, 9999999)] public decimal PesoKg { get; set; }
 }
 
 public class ComprobanteEntrega
@@ -96,9 +96,9 @@ public class Caracterizacion            // 300 registros mínimos (100 por líne
     public int Id { get; set; }
     public int LoteId { get; set; }
     public Lote Lote { get; set; } = null!;
-    public decimal PurezaPct { get; set; }
-    public decimal HumedadPct { get; set; }
-    public decimal ContaminacionPct { get; set; }
+    [Range(0, 100)] public decimal PurezaPct { get; set; }
+    [Range(0, 100)] public decimal HumedadPct { get; set; }
+    [Range(0, 100)] public decimal ContaminacionPct { get; set; }
     public DateTime Fecha { get; set; } = DateTime.UtcNow;
 }
 
@@ -109,7 +109,7 @@ public class DetalleCaracterizacion
     public Caracterizacion Caracterizacion { get; set; } = null!;
     public int TipoContaminanteId { get; set; }
     public TipoContaminante TipoContaminante { get; set; } = null!;
-    public decimal Porcentaje { get; set; }
+    [Range(0, 100)] public decimal Porcentaje { get; set; }
 }
 
 public class ClasificacionLote
@@ -130,7 +130,7 @@ public class Almacen
 {
     public int Id { get; set; }
     [Required, StringLength(80)] public string Nombre { get; set; } = "";
-    public decimal CapacidadKg { get; set; }
+    [Range(0.001, 9999999)] public decimal CapacidadKg { get; set; }
     [StringLength(200)] public string? Ubicacion { get; set; }
 }
 
@@ -145,8 +145,8 @@ public class Lote                       // 400 registros mínimos
     public int? AlmacenId { get; set; }
     public Almacen? Almacen { get; set; }
     [StringLength(80)] public string? Origen { get; set; }
-    public decimal PesoInicialKg { get; set; }
-    public decimal PesoDisponibleKg { get; set; }
+    [Range(0.001, 9999999)] public decimal PesoInicialKg { get; set; }
+    [Range(0, 9999999)] public decimal PesoDisponibleKg { get; set; }
     [StringLength(20)] public string Estado { get; set; } = "Recibido";   // Recibido, Aceptado, Rechazado, Consumido
     public DateTime FechaIngreso { get; set; } = DateTime.UtcNow;
 }
@@ -176,7 +176,7 @@ public class MovimientoInventario       // 1.000 registros mínimos
     public TipoMovimiento TipoMovimiento { get; set; } = null!;
     public int UsuarioId { get; set; }
     public Usuario Usuario { get; set; } = null!;
-    public decimal CantidadKg { get; set; }
+    [Range(0, 9999999)] public decimal CantidadKg { get; set; }
     public DateTime Fecha { get; set; } = DateTime.UtcNow;
     [StringLength(250)] public string? Motivo { get; set; }
 }
@@ -188,7 +188,7 @@ public class ReservaMaterial
     public Lote Lote { get; set; } = null!;
     public int OrdenProduccionId { get; set; }
     public OrdenProduccion OrdenProduccion { get; set; } = null!;
-    public decimal CantidadKg { get; set; }
+    [Range(0, 9999999)] public decimal CantidadKg { get; set; }
     public bool Liberada { get; set; }
 }
 
@@ -197,7 +197,7 @@ public class PerdidaMaterial
     public int Id { get; set; }
     public int LoteId { get; set; }
     public Lote Lote { get; set; } = null!;
-    public decimal CantidadKg { get; set; }
+    [Range(0, 9999999)] public decimal CantidadKg { get; set; }
     [StringLength(80)] public string Causa { get; set; } = "";
     public DateTime Fecha { get; set; } = DateTime.UtcNow;
 }
@@ -222,7 +222,7 @@ public class Insumo                     // aglutinantes, agua, aditivos
     [Required, StringLength(80)] public string Nombre { get; set; } = "";
     public int UnidadMedidaId { get; set; }
     public UnidadMedida UnidadMedida { get; set; } = null!;
-    public decimal CostoUnitario { get; set; }
+    [Range(0, 9999999)] public decimal CostoUnitario { get; set; }
 }
 
 public class Receta                     // 100 registros mínimos
@@ -239,7 +239,7 @@ public class VersionReceta
     public int Id { get; set; }
     public int RecetaId { get; set; }
     public Receta Receta { get; set; } = null!;
-    public int Numero { get; set; }
+    [Range(1, 100000)] public int Numero { get; set; }
     public int UsuarioId { get; set; }
     public Usuario Usuario { get; set; } = null!;
     public DateTime Fecha { get; set; } = DateTime.UtcNow;
@@ -256,7 +256,7 @@ public class InsumoReceta
     public MateriaPrima? MateriaPrima { get; set; }
     public int? InsumoId { get; set; }
     public Insumo? Insumo { get; set; }
-    public decimal Proporcion { get; set; }                                  // fracción de la mezcla
+    [Range(0.0001, 1)] public decimal Proporcion { get; set; }                                  // fracción de la mezcla
 }
 
 public class EtapaReceta
@@ -264,10 +264,10 @@ public class EtapaReceta
     public int Id { get; set; }
     public int VersionRecetaId { get; set; }
     public VersionReceta VersionReceta { get; set; } = null!;
-    public int Orden { get; set; }
+    [Range(1, 100000)] public int Orden { get; set; }
     [Required, StringLength(60)] public string Nombre { get; set; } = "";   // triturar, lavar, moldear...
-    public decimal MermaEsperadaPct { get; set; }
-    public decimal DuracionHoras { get; set; }
+    [Range(0, 100)] public decimal MermaEsperadaPct { get; set; }
+    [Range(0, 9999999)] public decimal DuracionHoras { get; set; }
 }
 
 public class ParametroEtapa
@@ -327,7 +327,7 @@ public class LoteSimulacion
     public Simulacion Simulacion { get; set; } = null!;
     public int LoteId { get; set; }
     public Lote Lote { get; set; } = null!;
-    public decimal CantidadKg { get; set; }
+    [Range(0, 9999999)] public decimal CantidadKg { get; set; }
 }
 
 public class ResultadoEtapa             // balance de masa por etapa
@@ -349,7 +349,7 @@ public class Subproducto
     public int SimulacionId { get; set; }
     public Simulacion Simulacion { get; set; } = null!;
     [Required, StringLength(60)] public string Nombre { get; set; } = "";   // acero, fibras, lixiviado...
-    public decimal CantidadKg { get; set; }
+    [Range(0, 9999999)] public decimal CantidadKg { get; set; }
 }
 
 public class AdvertenciaSimulacion
@@ -435,7 +435,7 @@ public class TarifaRecurso
     public int Id { get; set; }
     public int TipoRecursoId { get; set; }
     public TipoRecurso TipoRecurso { get; set; } = null!;
-    public decimal CostoUnitario { get; set; }
+    [Range(0, 9999999)] public decimal CostoUnitario { get; set; }
     public DateTime VigenteDesde { get; set; } = DateTime.UtcNow;
 }
 
@@ -446,7 +446,7 @@ public class ConsumoRecurso
     public Simulacion Simulacion { get; set; } = null!;
     public int TipoRecursoId { get; set; }
     public TipoRecurso TipoRecurso { get; set; } = null!;
-    public decimal Cantidad { get; set; }
+    [Range(0, 9999999)] public decimal Cantidad { get; set; }
 }
 
 public class RegistroCosto              // 300 registros mínimos
@@ -455,7 +455,7 @@ public class RegistroCosto              // 300 registros mínimos
     public int SimulacionId { get; set; }
     public Simulacion Simulacion { get; set; } = null!;
     [StringLength(40)] public string Concepto { get; set; } = "";
-    public decimal Monto { get; set; }
+    [Range(0, 9999999)] public decimal Monto { get; set; }
     public decimal CostoPorUnidadAceptable { get; set; }
 }
 
@@ -465,7 +465,7 @@ public class Equipo
     public int Id { get; set; }
     [Required, StringLength(80)] public string Nombre { get; set; } = "";   // trituradora, prensa, compostera
     public LineaMaterial Linea { get; set; }
-    public decimal CapacidadKgHora { get; set; }
+    [Range(0.001, 9999999)] public decimal CapacidadKgHora { get; set; }
 }
 
 public class OrdenProduccion            // 150 registros mínimos
@@ -478,7 +478,7 @@ public class OrdenProduccion            // 150 registros mínimos
     public Equipo? Equipo { get; set; }
     public int UsuarioId { get; set; }
     public Usuario Usuario { get; set; } = null!;
-    public int UnidadesObjetivo { get; set; }
+    [Range(1, 100000)] public int UnidadesObjetivo { get; set; }
     [StringLength(20)] public string Estado { get; set; } = "Planificada";
     public DateTime FechaCreacion { get; set; } = DateTime.UtcNow;
 }
@@ -553,8 +553,8 @@ public class ComparacionEscenario
     public Escenario EscenarioBase { get; set; } = null!;
     public int EscenarioComparadoId { get; set; }
     public Escenario EscenarioComparado { get; set; } = null!;
-    public decimal DiferenciaUnidadesPct { get; set; }
-    public decimal DiferenciaCostoPct { get; set; }
+    [Range(0, 100)] public decimal DiferenciaUnidadesPct { get; set; }
+    [Range(0, 100)] public decimal DiferenciaCostoPct { get; set; }
     [StringLength(300)] public string? Conclusion { get; set; }
 }
 

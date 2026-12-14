@@ -117,8 +117,9 @@ public class Producto
 
     [Display(Name = "Material")] public LineaMaterial Linea { get; set; }
 
-    [Required(ErrorMessage = "La categoría es obligatoria"), StringLength(60), Display(Name = "Categoría")]
-    public string Categoria { get; set; } = "";
+    [Display(Name = "Categoría"), Range(1, int.MaxValue, ErrorMessage = "Seleccione la categoría")]
+    public int CategoriaProductoId { get; set; }
+    [ValidateNever] public CategoriaProducto CategoriaProducto { get; set; } = null!;
 
     [Required(ErrorMessage = "La unidad es obligatoria"), StringLength(20)]
     public string Unidad { get; set; } = "unidad";

@@ -14,7 +14,17 @@ System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = cultura;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(o =>
+{
+    o.ModelMetadataDetailsProviders.Add(new MensajesValidacion());
+    var msj = o.ModelBindingMessageProvider;
+    msj.SetValueMustNotBeNullAccessor(_ => "Obligatorio");
+    msj.SetMissingBindRequiredValueAccessor(_ => "Obligatorio");
+    msj.SetAttemptedValueIsInvalidAccessor((v, _) => $"El valor '{v}' no es válido");
+    msj.SetValueMustBeANumberAccessor(_ => "Debe ser un número");
+    msj.SetValueIsInvalidAccessor(v => $"El valor '{v}' no es válido");
+    msj.SetUnknownValueIsInvalidAccessor(_ => "Valor no válido");
+});
 builder.Services.AddDbContext<RecicreaContext>(o => o.UseSqlServer(builder.Configuration.GetConnectionString("Recicrea")));
 builder.Services.AddScoped<CorreoService>();
 

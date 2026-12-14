@@ -22,7 +22,7 @@
                 <tr>
                     <td><b>@p.Nombre</b><br /><small class="text-muted">@p.Descripcion</small></td>
                     <td><span class="etiqueta e-@p.Linea">@p.Linea.Texto()</span></td>
-                    <td>@p.Categoria</td><td>@p.Unidad</td><td>@p.PesoUnitarioKg.ToString("0.###") kg</td>
+                    <td>@p.CategoriaProducto.Nombre</td><td>@p.Unidad</td><td>@p.PesoUnitarioKg.ToString("0.###") kg</td>
                     @if (!cli)
                     {
                         <td><span class="etiqueta e-@p.Estado">@p.Estado.Texto()</span></td>
@@ -37,7 +37,15 @@
                             }
                             @if (adm && p.Estado != EstadoProducto.Inactivo)
                             {
-                                <form asp-action="Inactivar" asp-route-id="@p.Id" method="post" class="d-inline"><button class="btn btn-sm btn-gris" title="Inactivar"><i class="bi bi-toggle-off"></i></button></form>
+                                <form asp-action="Inactivar" asp-route-id="@p.Id" method="post" class="d-inline" onsubmit="return confirm('¿Inactivar este producto? Dejará de verse para los clientes.');"><button class="btn btn-sm btn-gris"><i class="bi bi-toggle-off me-1"></i>Inactivar</button></form>
+                            }
+                            @if (adm && p.Estado == EstadoProducto.Inactivo)
+                            {
+                                <form asp-action="Reactivar" asp-route-id="@p.Id" method="post" class="d-inline"><button class="btn btn-sm btn-claro"><i class="bi bi-arrow-counterclockwise me-1"></i>Reactivar</button></form>
+                            }
+                            @if (adm && p.Estado == EstadoProducto.Borrador)
+                            {
+                                <small class="text-muted me-1">Esperando validación del gestor</small>
                             }
                             @if (ing)
                             {

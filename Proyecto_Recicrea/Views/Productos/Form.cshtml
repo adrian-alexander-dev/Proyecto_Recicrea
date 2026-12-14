@@ -11,8 +11,11 @@
         <div class="row g-3">
             <div class="col-md-8"><label asp-for="Nombre" class="form-label"></label><input asp-for="Nombre" class="form-control" placeholder="Ej.: Silla reciclada PP" /><span asp-validation-for="Nombre" class="text-danger small"></span></div>
             <div class="col-md-4"><label asp-for="Linea" class="form-label"></label><select asp-for="Linea" asp-items="Html.GetEnumSelectList<LineaMaterial>()" class="form-select"></select></div>
-            <div class="col-md-4"><label asp-for="Categoria" class="form-label"></label><input asp-for="Categoria" class="form-control" list="categorias" /><span asp-validation-for="Categoria" class="text-danger small"></span>
-                <datalist id="categorias"><option>Mobiliario</option><option>Jardinería</option><option>Pisos y revestimientos</option><option>Abono</option><option>Construcción</option></datalist></div>
+            <div class="col-md-4">
+                <label asp-for="CategoriaProductoId" class="form-label"></label>
+                <select asp-for="CategoriaProductoId" asp-items="ViewBag.Categorias" class="form-select"><option value="0">— Seleccione —</option></select>
+                <span asp-validation-for="CategoriaProductoId" class="text-danger small"></span>
+            </div>
             <div class="col-md-4"><label asp-for="Unidad" class="form-label"></label><input asp-for="Unidad" class="form-control" list="unidades" /><span asp-validation-for="Unidad" class="text-danger small"></span>
                 <datalist id="unidades"><option>unidad</option><option>kg</option><option>m²</option><option>saco</option></datalist></div>
             <div class="col-md-4"><label asp-for="PesoUnitarioKg" class="form-label"></label><input asp-for="PesoUnitarioKg" class="form-control" type="number" step="0.001" min="0.001" /><span asp-validation-for="PesoUnitarioKg" class="text-danger small"></span></div>
