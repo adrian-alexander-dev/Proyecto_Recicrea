@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -34,6 +35,24 @@ public abstract class CrudController(RecicreaContext db) : Controller
         var e = await Db.Set<T>().FindAsync(id);
         return e == null ? NotFound() : View("Form", e);
     }
+
+    // Guarda (alta o edición) y vuelve al listado; si hay errores o un dato repetido, regresa al formulario.
+    protected async Task<IActionResult> Guardar<T>(T e, int id, string ok, Func<Task>? listas = null) where T : class
+    {
+        if (ModelState.IsValid)
+        {
+            if (id == 0) Db.Add(e); else Db.Update(e);
+            try { await Db.SaveChangesAsync(); TempData["Ok"] = ok; return RedirectToAction("Index"); }
+            catch (DbUpdateException) { Db.ChangeTracker.Clear(); ModelState.AddModelError("", "No se pudo guardar: ya existe un registro con esos datos."); }
+        }
+        if (listas != null) await listas();
+        return View("Form", e);
+    }
+
+    // ¿El usuario tiene alguno de estos roles? ("ING,GES")
+    protected bool Puede(string roles) => roles.Split(',').Any(User.IsInRole);
+
+    protected int MiId() => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
     protected async Task<IActionResult> Borrar<T>(int id) where T : class
     {

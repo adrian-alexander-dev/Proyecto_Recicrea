@@ -1621,6 +1621,200 @@ namespace Proyecto_Recicrea.Migrations
                     b.HasIndex("MateriaPrimaId");
 
                     b.ToTable("ReglasClasificacion", "clasificacion");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Activo = true,
+                            ContaminacionHasta = 5m,
+                            Decision = "Aceptar",
+                            Grado = "A",
+                            MateriaPrimaId = 1,
+                            PurezaDesde = 90m,
+                            RutaProceso = "Lavado → trituración → extrusión/moldeo"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Activo = true,
+                            ContaminacionHasta = 10m,
+                            Decision = "Condicional",
+                            Grado = "B",
+                            MateriaPrimaId = 1,
+                            PurezaDesde = 80m,
+                            RutaProceso = "Limpieza adicional → Lavado → trituración → extrusión/moldeo"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Activo = true,
+                            ContaminacionHasta = 100m,
+                            Decision = "Rechazar",
+                            Grado = "C",
+                            MateriaPrimaId = 1,
+                            PurezaDesde = 0m
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Activo = true,
+                            ContaminacionHasta = 6m,
+                            Decision = "Aceptar",
+                            Grado = "A",
+                            MateriaPrimaId = 2,
+                            PurezaDesde = 88m,
+                            RutaProceso = "Lavado → trituración → moldeo"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Activo = true,
+                            ContaminacionHasta = 11m,
+                            Decision = "Condicional",
+                            Grado = "B",
+                            MateriaPrimaId = 2,
+                            PurezaDesde = 78m,
+                            RutaProceso = "Limpieza adicional → Lavado → trituración → moldeo"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Activo = true,
+                            ContaminacionHasta = 100m,
+                            Decision = "Rechazar",
+                            Grado = "C",
+                            MateriaPrimaId = 2,
+                            PurezaDesde = 0m
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Activo = true,
+                            ContaminacionHasta = 6m,
+                            Decision = "Aceptar",
+                            Grado = "A",
+                            MateriaPrimaId = 3,
+                            PurezaDesde = 88m,
+                            RutaProceso = "Lavado → trituración → moldeo"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Activo = true,
+                            ContaminacionHasta = 11m,
+                            Decision = "Condicional",
+                            Grado = "B",
+                            MateriaPrimaId = 3,
+                            PurezaDesde = 78m,
+                            RutaProceso = "Limpieza adicional → Lavado → trituración → moldeo"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Activo = true,
+                            ContaminacionHasta = 100m,
+                            Decision = "Rechazar",
+                            Grado = "C",
+                            MateriaPrimaId = 3,
+                            PurezaDesde = 0m
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Activo = true,
+                            ContaminacionHasta = 10m,
+                            Decision = "Aceptar",
+                            Grado = "A",
+                            MateriaPrimaId = 4,
+                            PurezaDesde = 70m,
+                            RutaProceso = "Trituración → separación de acero y fibras → prensado"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Activo = true,
+                            ContaminacionHasta = 15m,
+                            Decision = "Condicional",
+                            Grado = "B",
+                            MateriaPrimaId = 4,
+                            PurezaDesde = 60m,
+                            RutaProceso = "Limpieza adicional → Trituración → separación de acero y fibras → prensado"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Activo = true,
+                            ContaminacionHasta = 100m,
+                            Decision = "Rechazar",
+                            Grado = "C",
+                            MateriaPrimaId = 4,
+                            PurezaDesde = 0m
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Activo = true,
+                            ContaminacionHasta = 3m,
+                            Decision = "Aceptar",
+                            Grado = "A",
+                            MateriaPrimaId = 5,
+                            PurezaDesde = 85m,
+                            RutaProceso = "Mezcla → compostaje → maduración"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Activo = true,
+                            ContaminacionHasta = 8m,
+                            Decision = "Condicional",
+                            Grado = "B",
+                            MateriaPrimaId = 5,
+                            PurezaDesde = 75m,
+                            RutaProceso = "Limpieza adicional → Mezcla → compostaje → maduración"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Activo = true,
+                            ContaminacionHasta = 100m,
+                            Decision = "Rechazar",
+                            Grado = "C",
+                            MateriaPrimaId = 5,
+                            PurezaDesde = 0m
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Activo = true,
+                            ContaminacionHasta = 3m,
+                            Decision = "Aceptar",
+                            Grado = "A",
+                            MateriaPrimaId = 6,
+                            PurezaDesde = 85m,
+                            RutaProceso = "Mezcla → compostaje → maduración"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Activo = true,
+                            ContaminacionHasta = 8m,
+                            Decision = "Condicional",
+                            Grado = "B",
+                            MateriaPrimaId = 6,
+                            PurezaDesde = 75m,
+                            RutaProceso = "Limpieza adicional → Mezcla → compostaje → maduración"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Activo = true,
+                            ContaminacionHasta = 100m,
+                            Decision = "Rechazar",
+                            Grado = "C",
+                            MateriaPrimaId = 6,
+                            PurezaDesde = 0m
+                        });
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.Reporte", b =>
@@ -2134,6 +2328,38 @@ namespace Proyecto_Recicrea.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("TiposMovimiento", "inventario");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Nombre = "Entrada",
+                            Signo = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Nombre = "Salida",
+                            Signo = -1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Nombre = "Pérdida",
+                            Signo = -1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Nombre = "Ajuste positivo",
+                            Signo = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Nombre = "Ajuste negativo",
+                            Signo = -1
+                        });
                 });
 
             modelBuilder.Entity("Proyecto_Recicrea.Models.TipoRecurso", b =>
@@ -2593,7 +2819,7 @@ namespace Proyecto_Recicrea.Migrations
             modelBuilder.Entity("Proyecto_Recicrea.Models.EtapaReceta", b =>
                 {
                     b.HasOne("Proyecto_Recicrea.Models.VersionReceta", "VersionReceta")
-                        .WithMany()
+                        .WithMany("Etapas")
                         .HasForeignKey("VersionRecetaId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -2655,7 +2881,7 @@ namespace Proyecto_Recicrea.Migrations
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Proyecto_Recicrea.Models.VersionReceta", "VersionReceta")
-                        .WithMany()
+                        .WithMany("Insumos")
                         .HasForeignKey("VersionRecetaId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -2824,7 +3050,7 @@ namespace Proyecto_Recicrea.Migrations
             modelBuilder.Entity("Proyecto_Recicrea.Models.ParametroEtapa", b =>
                 {
                     b.HasOne("Proyecto_Recicrea.Models.EtapaReceta", "EtapaReceta")
-                        .WithMany()
+                        .WithMany("Parametros")
                         .HasForeignKey("EtapaRecetaId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -3142,7 +3368,7 @@ namespace Proyecto_Recicrea.Migrations
             modelBuilder.Entity("Proyecto_Recicrea.Models.VersionReceta", b =>
                 {
                     b.HasOne("Proyecto_Recicrea.Models.Receta", "Receta")
-                        .WithMany()
+                        .WithMany("Versiones")
                         .HasForeignKey("RecetaId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -3156,6 +3382,23 @@ namespace Proyecto_Recicrea.Migrations
                     b.Navigation("Receta");
 
                     b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("Proyecto_Recicrea.Models.EtapaReceta", b =>
+                {
+                    b.Navigation("Parametros");
+                });
+
+            modelBuilder.Entity("Proyecto_Recicrea.Models.Receta", b =>
+                {
+                    b.Navigation("Versiones");
+                });
+
+            modelBuilder.Entity("Proyecto_Recicrea.Models.VersionReceta", b =>
+                {
+                    b.Navigation("Etapas");
+
+                    b.Navigation("Insumos");
                 });
 #pragma warning restore 612, 618
         }

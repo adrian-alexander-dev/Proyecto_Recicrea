@@ -1,9 +1,9 @@
 @model List<RegistroAcceso>
 @{ ViewData["Title"] = "Registro de accesos"; }
 <h2>Registro de accesos <small class="fs-6 text-muted">(últimos 200)</small></h2>
-<div class="tarjeta table-responsive">
+<div class="tarjeta table-responsive" style="max-height: 65vh; overflow-y: auto;">
     <table class="table table-sm">
-        <thead><tr><th>Fecha</th><th>Usuario ingresado</th><th>Evento</th><th>Resultado</th><th>IP</th></tr></thead>
+        <thead class="sticky-top bg-white"><tr><th>Fecha</th><th>Usuario ingresado</th><th>Evento</th><th>Resultado</th><th>IP</th></tr></thead>
         <tbody>
             @foreach (var r in Model)
             {

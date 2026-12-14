@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace Proyecto_Recicrea.Models;
 
@@ -17,9 +18,9 @@ public class RolPermiso
 {
     public int Id { get; set; }
     public int RolId { get; set; }
-    public Rol Rol { get; set; } = null!;
+    [ValidateNever] public Rol Rol { get; set; } = null!;
     public int PermisoId { get; set; }
-    public Permiso Permiso { get; set; } = null!;
+    [ValidateNever] public Permiso Permiso { get; set; } = null!;
 }
 
 public class ParametroSistema
@@ -35,7 +36,7 @@ public class ContactoProveedor
 {
     public int Id { get; set; }
     public int ProveedorId { get; set; }
-    public Proveedor Proveedor { get; set; } = null!;
+    [ValidateNever] public Proveedor Proveedor { get; set; } = null!;
     [Required, StringLength(120)] public string Nombre { get; set; } = "";
     [StringLength(60)] public string? Cargo { get; set; }
     [StringLength(20)] public string? Telefono { get; set; }
@@ -47,11 +48,11 @@ public class Recepcion
     public int Id { get; set; }
     [Required, StringLength(20)] public string Numero { get; set; } = "";
     public int ProveedorId { get; set; }
-    public Proveedor Proveedor { get; set; } = null!;
+    [ValidateNever] public Proveedor Proveedor { get; set; } = null!;
     public int UsuarioId { get; set; }                 // REC que recibe
-    public Usuario Usuario { get; set; } = null!;
+    [ValidateNever] public Usuario Usuario { get; set; } = null!;
     public DateTime Fecha { get; set; } = DateTime.UtcNow;
-    [Range(0.001, 9999999)] public decimal PesoTotalKg { get; set; }
+    public decimal PesoTotalKg { get; set; }
     [StringLength(300)] public string? Observacion { get; set; }
 }
 
@@ -59,9 +60,9 @@ public class DetalleRecepcion
 {
     public int Id { get; set; }
     public int RecepcionId { get; set; }
-    public Recepcion Recepcion { get; set; } = null!;
+    [ValidateNever] public Recepcion Recepcion { get; set; } = null!;
     public int MateriaPrimaId { get; set; }
-    public MateriaPrima MateriaPrima { get; set; } = null!;
+    [ValidateNever] public MateriaPrima MateriaPrima { get; set; } = null!;
     [Range(0.001, 9999999)] public decimal PesoKg { get; set; }
 }
 
@@ -69,7 +70,7 @@ public class ComprobanteEntrega
 {
     public int Id { get; set; }
     public int RecepcionId { get; set; }
-    public Recepcion Recepcion { get; set; } = null!;
+    [ValidateNever] public Recepcion Recepcion { get; set; } = null!;
     [Required, StringLength(30)] public string Numero { get; set; } = "";
     [StringLength(250)] public string? ArchivoUrl { get; set; }
     public DateTime FechaEmision { get; set; } = DateTime.UtcNow;
@@ -95,7 +96,7 @@ public class Caracterizacion            // 300 registros mínimos (100 por líne
 {
     public int Id { get; set; }
     public int LoteId { get; set; }
-    public Lote Lote { get; set; } = null!;
+    [ValidateNever] public Lote Lote { get; set; } = null!;
     [Range(0, 100)] public decimal PurezaPct { get; set; }
     [Range(0, 100)] public decimal HumedadPct { get; set; }
     [Range(0, 100)] public decimal ContaminacionPct { get; set; }
@@ -106,9 +107,9 @@ public class DetalleCaracterizacion
 {
     public int Id { get; set; }
     public int CaracterizacionId { get; set; }
-    public Caracterizacion Caracterizacion { get; set; } = null!;
+    [ValidateNever] public Caracterizacion Caracterizacion { get; set; } = null!;
     public int TipoContaminanteId { get; set; }
-    public TipoContaminante TipoContaminante { get; set; } = null!;
+    [ValidateNever] public TipoContaminante TipoContaminante { get; set; } = null!;
     [Range(0, 100)] public decimal Porcentaje { get; set; }
 }
 
@@ -116,11 +117,11 @@ public class ClasificacionLote
 {
     public int Id { get; set; }
     public int LoteId { get; set; }
-    public Lote Lote { get; set; } = null!;
+    [ValidateNever] public Lote Lote { get; set; } = null!;
     public int ReglaClasificacionId { get; set; }
-    public ReglaClasificacion ReglaClasificacion { get; set; } = null!;
+    [ValidateNever] public ReglaClasificacion ReglaClasificacion { get; set; } = null!;
     public int? RutaProcesoId { get; set; }
-    public RutaProceso? RutaProceso { get; set; }
+    [ValidateNever] public RutaProceso? RutaProceso { get; set; }
     [StringLength(15)] public string Decision { get; set; } = "";
     public DateTime Fecha { get; set; } = DateTime.UtcNow;
 }
@@ -139,11 +140,11 @@ public class Lote                       // 400 registros mínimos
     public int Id { get; set; }
     [Required, StringLength(20)] public string Codigo { get; set; } = "";
     public int DetalleRecepcionId { get; set; }
-    public DetalleRecepcion DetalleRecepcion { get; set; } = null!;
+    [ValidateNever] public DetalleRecepcion DetalleRecepcion { get; set; } = null!;
     public int MateriaPrimaId { get; set; }
-    public MateriaPrima MateriaPrima { get; set; } = null!;
+    [ValidateNever] public MateriaPrima MateriaPrima { get; set; } = null!;
     public int? AlmacenId { get; set; }
-    public Almacen? Almacen { get; set; }
+    [ValidateNever] public Almacen? Almacen { get; set; }
     [StringLength(80)] public string? Origen { get; set; }
     [Range(0.001, 9999999)] public decimal PesoInicialKg { get; set; }
     [Range(0, 9999999)] public decimal PesoDisponibleKg { get; set; }
@@ -155,7 +156,7 @@ public class EvidenciaLote
 {
     public int Id { get; set; }
     public int LoteId { get; set; }
-    public Lote Lote { get; set; } = null!;
+    [ValidateNever] public Lote Lote { get; set; } = null!;
     [Required, StringLength(250)] public string ArchivoUrl { get; set; } = "";
     [StringLength(200)] public string? Descripcion { get; set; }
 }
@@ -171,11 +172,11 @@ public class MovimientoInventario       // 1.000 registros mínimos
 {
     public int Id { get; set; }
     public int LoteId { get; set; }
-    public Lote Lote { get; set; } = null!;
+    [ValidateNever] public Lote Lote { get; set; } = null!;
     public int TipoMovimientoId { get; set; }
-    public TipoMovimiento TipoMovimiento { get; set; } = null!;
+    [ValidateNever] public TipoMovimiento TipoMovimiento { get; set; } = null!;
     public int UsuarioId { get; set; }
-    public Usuario Usuario { get; set; } = null!;
+    [ValidateNever] public Usuario Usuario { get; set; } = null!;
     [Range(0, 9999999)] public decimal CantidadKg { get; set; }
     public DateTime Fecha { get; set; } = DateTime.UtcNow;
     [StringLength(250)] public string? Motivo { get; set; }
@@ -185,9 +186,9 @@ public class ReservaMaterial
 {
     public int Id { get; set; }
     public int LoteId { get; set; }
-    public Lote Lote { get; set; } = null!;
+    [ValidateNever] public Lote Lote { get; set; } = null!;
     public int OrdenProduccionId { get; set; }
-    public OrdenProduccion OrdenProduccion { get; set; } = null!;
+    [ValidateNever] public OrdenProduccion OrdenProduccion { get; set; } = null!;
     [Range(0, 9999999)] public decimal CantidadKg { get; set; }
     public bool Liberada { get; set; }
 }
@@ -196,7 +197,7 @@ public class PerdidaMaterial
 {
     public int Id { get; set; }
     public int LoteId { get; set; }
-    public Lote Lote { get; set; } = null!;
+    [ValidateNever] public Lote Lote { get; set; } = null!;
     [Range(0, 9999999)] public decimal CantidadKg { get; set; }
     [StringLength(80)] public string Causa { get; set; } = "";
     public DateTime Fecha { get; set; } = DateTime.UtcNow;
@@ -221,7 +222,7 @@ public class Insumo                     // aglutinantes, agua, aditivos
     public int Id { get; set; }
     [Required, StringLength(80)] public string Nombre { get; set; } = "";
     public int UnidadMedidaId { get; set; }
-    public UnidadMedida UnidadMedida { get; set; } = null!;
+    [ValidateNever] public UnidadMedida UnidadMedida { get; set; } = null!;
     [Range(0, 9999999)] public decimal CostoUnitario { get; set; }
 }
 
@@ -229,33 +230,36 @@ public class Receta                     // 100 registros mínimos
 {
     public int Id { get; set; }
     public int ProductoId { get; set; }
-    public Producto Producto { get; set; } = null!;
+    [ValidateNever] public Producto Producto { get; set; } = null!;
     [Required, StringLength(100)] public string Nombre { get; set; } = "";
     [StringLength(20)] public string Estado { get; set; } = "Borrador";
+    [ValidateNever] public List<VersionReceta> Versiones { get; set; } = [];
 }
 
 public class VersionReceta
 {
     public int Id { get; set; }
     public int RecetaId { get; set; }
-    public Receta Receta { get; set; } = null!;
+    [ValidateNever] public Receta Receta { get; set; } = null!;
     [Range(1, 100000)] public int Numero { get; set; }
     public int UsuarioId { get; set; }
-    public Usuario Usuario { get; set; } = null!;
+    [ValidateNever] public Usuario Usuario { get; set; } = null!;
     public DateTime Fecha { get; set; } = DateTime.UtcNow;
     [StringLength(300)] public string? CambiosRealizados { get; set; }
     public bool Vigente { get; set; }
+    [ValidateNever] public List<InsumoReceta> Insumos { get; set; } = [];
+    [ValidateNever] public List<EtapaReceta> Etapas { get; set; } = [];
 }
 
 public class InsumoReceta
 {
     public int Id { get; set; }
     public int VersionRecetaId { get; set; }
-    public VersionReceta VersionReceta { get; set; } = null!;
+    [ValidateNever] public VersionReceta VersionReceta { get; set; } = null!;
     public int? MateriaPrimaId { get; set; }
-    public MateriaPrima? MateriaPrima { get; set; }
+    [ValidateNever] public MateriaPrima? MateriaPrima { get; set; }
     public int? InsumoId { get; set; }
-    public Insumo? Insumo { get; set; }
+    [ValidateNever] public Insumo? Insumo { get; set; }
     [Range(0.0001, 1)] public decimal Proporcion { get; set; }                                  // fracción de la mezcla
 }
 
@@ -263,18 +267,19 @@ public class EtapaReceta
 {
     public int Id { get; set; }
     public int VersionRecetaId { get; set; }
-    public VersionReceta VersionReceta { get; set; } = null!;
+    [ValidateNever] public VersionReceta VersionReceta { get; set; } = null!;
     [Range(1, 100000)] public int Orden { get; set; }
     [Required, StringLength(60)] public string Nombre { get; set; } = "";   // triturar, lavar, moldear...
     [Range(0, 100)] public decimal MermaEsperadaPct { get; set; }
     [Range(0, 9999999)] public decimal DuracionHoras { get; set; }
+    [ValidateNever] public List<ParametroEtapa> Parametros { get; set; } = [];
 }
 
 public class ParametroEtapa
 {
     public int Id { get; set; }
     public int EtapaRecetaId { get; set; }
-    public EtapaReceta EtapaReceta { get; set; } = null!;
+    [ValidateNever] public EtapaReceta EtapaReceta { get; set; } = null!;
     [Required, StringLength(60)] public string Nombre { get; set; } = "";   // temperatura, presión, humedad...
     [StringLength(15)] public string Unidad { get; set; } = "";
     public decimal ValorMin { get; set; }
@@ -287,7 +292,7 @@ public class CriterioCalidad
 {
     public int Id { get; set; }
     public int ProductoId { get; set; }
-    public Producto Producto { get; set; } = null!;
+    [ValidateNever] public Producto Producto { get; set; } = null!;
     [Required, StringLength(60)] public string Indicador { get; set; } = "";
     [StringLength(15)] public string Unidad { get; set; } = "";
     public decimal RangoMin { get; set; }
@@ -299,7 +304,7 @@ public class RequisitoFabricacion
 {
     public int Id { get; set; }
     public int ProductoId { get; set; }
-    public Producto Producto { get; set; } = null!;
+    [ValidateNever] public Producto Producto { get; set; } = null!;
     [Required, StringLength(200)] public string Descripcion { get; set; } = "";
 }
 
@@ -308,11 +313,11 @@ public class Simulacion                 // 75 mínimas (25 por línea)
 {
     public int Id { get; set; }
     public int VersionRecetaId { get; set; }
-    public VersionReceta VersionReceta { get; set; } = null!;
+    [ValidateNever] public VersionReceta VersionReceta { get; set; } = null!;
     public int? OrdenProduccionId { get; set; }
-    public OrdenProduccion? OrdenProduccion { get; set; }
+    [ValidateNever] public OrdenProduccion? OrdenProduccion { get; set; }
     public int UsuarioId { get; set; }
-    public Usuario Usuario { get; set; } = null!;
+    [ValidateNever] public Usuario Usuario { get; set; } = null!;
     public DateTime Fecha { get; set; } = DateTime.UtcNow;
     public decimal MasaEntradaKg { get; set; }
     public decimal MasaUtilKg { get; set; }
@@ -324,9 +329,9 @@ public class LoteSimulacion
 {
     public int Id { get; set; }
     public int SimulacionId { get; set; }
-    public Simulacion Simulacion { get; set; } = null!;
+    [ValidateNever] public Simulacion Simulacion { get; set; } = null!;
     public int LoteId { get; set; }
-    public Lote Lote { get; set; } = null!;
+    [ValidateNever] public Lote Lote { get; set; } = null!;
     [Range(0, 9999999)] public decimal CantidadKg { get; set; }
 }
 
@@ -334,9 +339,9 @@ public class ResultadoEtapa             // balance de masa por etapa
 {
     public int Id { get; set; }
     public int SimulacionId { get; set; }
-    public Simulacion Simulacion { get; set; } = null!;
+    [ValidateNever] public Simulacion Simulacion { get; set; } = null!;
     public int EtapaRecetaId { get; set; }
-    public EtapaReceta EtapaReceta { get; set; } = null!;
+    [ValidateNever] public EtapaReceta EtapaReceta { get; set; } = null!;
     public decimal MasaEntradaKg { get; set; }
     public decimal MasaSalidaKg { get; set; }
     public decimal MermaKg { get; set; }
@@ -347,7 +352,7 @@ public class Subproducto
 {
     public int Id { get; set; }
     public int SimulacionId { get; set; }
-    public Simulacion Simulacion { get; set; } = null!;
+    [ValidateNever] public Simulacion Simulacion { get; set; } = null!;
     [Required, StringLength(60)] public string Nombre { get; set; } = "";   // acero, fibras, lixiviado...
     [Range(0, 9999999)] public decimal CantidadKg { get; set; }
 }
@@ -356,7 +361,7 @@ public class AdvertenciaSimulacion
 {
     public int Id { get; set; }
     public int SimulacionId { get; set; }
-    public Simulacion Simulacion { get; set; } = null!;
+    [ValidateNever] public Simulacion Simulacion { get; set; } = null!;
     [StringLength(15)] public string Nivel { get; set; } = "Info";
     [Required, StringLength(300)] public string Mensaje { get; set; } = "";
 }
@@ -373,9 +378,9 @@ public class MedicionProceso            // 1.000 registros mínimos
 {
     public int Id { get; set; }
     public int SimulacionId { get; set; }
-    public Simulacion Simulacion { get; set; } = null!;
+    [ValidateNever] public Simulacion Simulacion { get; set; } = null!;
     public int VariableProcesoId { get; set; }
-    public VariableProceso VariableProceso { get; set; } = null!;
+    [ValidateNever] public VariableProceso VariableProceso { get; set; } = null!;
     public decimal Valor { get; set; }
     public int DiaOEtapa { get; set; }
 }
@@ -392,9 +397,9 @@ public class ControlCalidad             // 500 registros mínimos
 {
     public int Id { get; set; }
     public int SimulacionId { get; set; }
-    public Simulacion Simulacion { get; set; } = null!;
+    [ValidateNever] public Simulacion Simulacion { get; set; } = null!;
     public int? UsuarioValidaId { get; set; }                                // GES
-    public Usuario? UsuarioValida { get; set; }
+    [ValidateNever] public Usuario? UsuarioValida { get; set; }
     public DateTime Fecha { get; set; } = DateTime.UtcNow;
     public bool Cumple { get; set; }
     public decimal? IndiceGlobal { get; set; }                               // educativo, no sustituye indicadores
@@ -404,9 +409,9 @@ public class ResultadoIndicador
 {
     public int Id { get; set; }
     public int ControlCalidadId { get; set; }
-    public ControlCalidad ControlCalidad { get; set; } = null!;
+    [ValidateNever] public ControlCalidad ControlCalidad { get; set; } = null!;
     public int CriterioCalidadId { get; set; }
-    public CriterioCalidad CriterioCalidad { get; set; } = null!;
+    [ValidateNever] public CriterioCalidad CriterioCalidad { get; set; } = null!;
     public decimal Valor { get; set; }
     [StringLength(10)] public string Semaforo { get; set; } = "Verde";
     [StringLength(250)] public string? Explicacion { get; set; }
@@ -416,9 +421,9 @@ public class DefectoEstimado
 {
     public int Id { get; set; }
     public int ControlCalidadId { get; set; }
-    public ControlCalidad ControlCalidad { get; set; } = null!;
+    [ValidateNever] public ControlCalidad ControlCalidad { get; set; } = null!;
     public int TipoDefectoId { get; set; }
-    public TipoDefecto TipoDefecto { get; set; } = null!;
+    [ValidateNever] public TipoDefecto TipoDefecto { get; set; } = null!;
     public int UnidadesAfectadas { get; set; }
 }
 
@@ -434,7 +439,7 @@ public class TarifaRecurso
 {
     public int Id { get; set; }
     public int TipoRecursoId { get; set; }
-    public TipoRecurso TipoRecurso { get; set; } = null!;
+    [ValidateNever] public TipoRecurso TipoRecurso { get; set; } = null!;
     [Range(0, 9999999)] public decimal CostoUnitario { get; set; }
     public DateTime VigenteDesde { get; set; } = DateTime.UtcNow;
 }
@@ -443,9 +448,9 @@ public class ConsumoRecurso
 {
     public int Id { get; set; }
     public int SimulacionId { get; set; }
-    public Simulacion Simulacion { get; set; } = null!;
+    [ValidateNever] public Simulacion Simulacion { get; set; } = null!;
     public int TipoRecursoId { get; set; }
-    public TipoRecurso TipoRecurso { get; set; } = null!;
+    [ValidateNever] public TipoRecurso TipoRecurso { get; set; } = null!;
     [Range(0, 9999999)] public decimal Cantidad { get; set; }
 }
 
@@ -453,7 +458,7 @@ public class RegistroCosto              // 300 registros mínimos
 {
     public int Id { get; set; }
     public int SimulacionId { get; set; }
-    public Simulacion Simulacion { get; set; } = null!;
+    [ValidateNever] public Simulacion Simulacion { get; set; } = null!;
     [StringLength(40)] public string Concepto { get; set; } = "";
     [Range(0, 9999999)] public decimal Monto { get; set; }
     public decimal CostoPorUnidadAceptable { get; set; }
@@ -465,7 +470,7 @@ public class Equipo
     public int Id { get; set; }
     [Required, StringLength(80)] public string Nombre { get; set; } = "";   // trituradora, prensa, compostera
     public LineaMaterial Linea { get; set; }
-    [Range(0.001, 9999999)] public decimal CapacidadKgHora { get; set; }
+    [Range(0.001, 9999999)] [Display(Name = "Capacidad (kg/h)")] public decimal CapacidadKgHora { get; set; }
 }
 
 public class OrdenProduccion            // 150 registros mínimos
@@ -473,11 +478,11 @@ public class OrdenProduccion            // 150 registros mínimos
     public int Id { get; set; }
     [Required, StringLength(20)] public string Numero { get; set; } = "";
     public int VersionRecetaId { get; set; }
-    public VersionReceta VersionReceta { get; set; } = null!;
+    [ValidateNever] public VersionReceta VersionReceta { get; set; } = null!;
     public int? EquipoId { get; set; }
-    public Equipo? Equipo { get; set; }
+    [ValidateNever] public Equipo? Equipo { get; set; }
     public int UsuarioId { get; set; }
-    public Usuario Usuario { get; set; } = null!;
+    [ValidateNever] public Usuario Usuario { get; set; } = null!;
     [Range(1, 100000)] public int UnidadesObjetivo { get; set; }
     [StringLength(20)] public string Estado { get; set; } = "Planificada";
     public DateTime FechaCreacion { get; set; } = DateTime.UtcNow;
@@ -487,10 +492,10 @@ public class HistorialEstadoOrden
 {
     public int Id { get; set; }
     public int OrdenProduccionId { get; set; }
-    public OrdenProduccion OrdenProduccion { get; set; } = null!;
+    [ValidateNever] public OrdenProduccion OrdenProduccion { get; set; } = null!;
     [StringLength(20)] public string Estado { get; set; } = "";
     public int UsuarioId { get; set; }
-    public Usuario Usuario { get; set; } = null!;
+    [ValidateNever] public Usuario Usuario { get; set; } = null!;
     public DateTime Fecha { get; set; } = DateTime.UtcNow;
 }
 
@@ -499,11 +504,11 @@ public class Optimizacion               // 75 registros mínimos
 {
     public int Id { get; set; }
     public int SimulacionBaseId { get; set; }
-    public Simulacion SimulacionBase { get; set; } = null!;
+    [ValidateNever] public Simulacion SimulacionBase { get; set; } = null!;
     [StringLength(30)] public string Objetivo { get; set; } = "MaxUnidades"; // MaxUnidades, MinCosto, MinEnergia
     public int CombinacionesEvaluadas { get; set; }
     public int? EscenarioElegidoId { get; set; }
-    public Escenario? EscenarioElegido { get; set; }
+    [ValidateNever] public Escenario? EscenarioElegido { get; set; }
     [StringLength(500)] public string? Explicacion { get; set; }
     public DateTime Fecha { get; set; } = DateTime.UtcNow;
 }
@@ -512,7 +517,7 @@ public class RestriccionOptimizacion
 {
     public int Id { get; set; }
     public int OptimizacionId { get; set; }
-    public Optimizacion Optimizacion { get; set; } = null!;
+    [ValidateNever] public Optimizacion Optimizacion { get; set; } = null!;
     [Required, StringLength(80)] public string Descripcion { get; set; } = "";
     [StringLength(5)] public string Operador { get; set; } = "<=";
     public decimal Limite { get; set; }
@@ -524,9 +529,9 @@ public class Escenario                  // 375 registros mínimos
 {
     public int Id { get; set; }
     public int SimulacionId { get; set; }
-    public Simulacion Simulacion { get; set; } = null!;
+    [ValidateNever] public Simulacion Simulacion { get; set; } = null!;
     public int? OptimizacionId { get; set; }
-    public Optimizacion? Optimizacion { get; set; }
+    [ValidateNever] public Optimizacion? Optimizacion { get; set; }
     [StringLength(80)] public string Nombre { get; set; } = "";
     public bool EsBase { get; set; }
     public bool Viable { get; set; }
@@ -540,9 +545,9 @@ public class ParametroEscenario
 {
     public int Id { get; set; }
     public int EscenarioId { get; set; }
-    public Escenario Escenario { get; set; } = null!;
+    [ValidateNever] public Escenario Escenario { get; set; } = null!;
     public int ParametroEtapaId { get; set; }
-    public ParametroEtapa ParametroEtapa { get; set; } = null!;
+    [ValidateNever] public ParametroEtapa ParametroEtapa { get; set; } = null!;
     public decimal Valor { get; set; }
 }
 
@@ -550,9 +555,9 @@ public class ComparacionEscenario
 {
     public int Id { get; set; }
     public int EscenarioBaseId { get; set; }
-    public Escenario EscenarioBase { get; set; } = null!;
+    [ValidateNever] public Escenario EscenarioBase { get; set; } = null!;
     public int EscenarioComparadoId { get; set; }
-    public Escenario EscenarioComparado { get; set; } = null!;
+    [ValidateNever] public Escenario EscenarioComparado { get; set; } = null!;
     [Range(0, 100)] public decimal DiferenciaUnidadesPct { get; set; }
     [Range(0, 100)] public decimal DiferenciaCostoPct { get; set; }
     [StringLength(300)] public string? Conclusion { get; set; }
@@ -563,9 +568,9 @@ public class TrazaLote
 {
     public int Id { get; set; }
     public int LoteId { get; set; }
-    public Lote Lote { get; set; } = null!;
+    [ValidateNever] public Lote Lote { get; set; } = null!;
     public int? SimulacionId { get; set; }
-    public Simulacion? Simulacion { get; set; }
+    [ValidateNever] public Simulacion? Simulacion { get; set; }
     [StringLength(60)] public string Evento { get; set; } = "";              // recibido, clasificado, transformado...
     public DateTime Fecha { get; set; } = DateTime.UtcNow;
 }
@@ -582,9 +587,9 @@ public class ResultadoImpacto
 {
     public int Id { get; set; }
     public int SimulacionId { get; set; }
-    public Simulacion Simulacion { get; set; } = null!;
+    [ValidateNever] public Simulacion Simulacion { get; set; } = null!;
     public int IndicadorAmbientalId { get; set; }
-    public IndicadorAmbiental IndicadorAmbiental { get; set; } = null!;
+    [ValidateNever] public IndicadorAmbiental IndicadorAmbiental { get; set; } = null!;
     public decimal Valor { get; set; }
 }
 
@@ -600,7 +605,7 @@ public class ValorIndicador
 {
     public int Id { get; set; }
     public int IndicadorAnaliticoId { get; set; }
-    public IndicadorAnalitico IndicadorAnalitico { get; set; } = null!;
+    [ValidateNever] public IndicadorAnalitico IndicadorAnalitico { get; set; } = null!;
     public DateTime Periodo { get; set; }
     public decimal Valor { get; set; }
 }
@@ -611,7 +616,7 @@ public class Reporte                    // 5 comparativos mínimos
     [Required, StringLength(120)] public string Titulo { get; set; } = "";
     [StringLength(40)] public string Tipo { get; set; } = "";
     public int UsuarioId { get; set; }
-    public Usuario Usuario { get; set; } = null!;
+    [ValidateNever] public Usuario Usuario { get; set; } = null!;
     public DateTime Fecha { get; set; } = DateTime.UtcNow;
     public DateTime? PeriodoDesde { get; set; }
     public DateTime? PeriodoHasta { get; set; }

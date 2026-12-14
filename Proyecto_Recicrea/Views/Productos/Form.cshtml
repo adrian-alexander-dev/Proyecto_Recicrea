@@ -15,6 +15,7 @@
                 <label asp-for="CategoriaProductoId" class="form-label"></label>
                 <select asp-for="CategoriaProductoId" asp-items="ViewBag.Categorias" class="form-select"><option value="0">— Seleccione —</option></select>
                 <span asp-validation-for="CategoriaProductoId" class="text-danger small"></span>
+                <a asp-controller="Categorias" asp-action="Form" class="small">+ Nueva categoría</a>
             </div>
             <div class="col-md-4"><label asp-for="Unidad" class="form-label"></label><input asp-for="Unidad" class="form-control" list="unidades" /><span asp-validation-for="Unidad" class="text-danger small"></span>
                 <datalist id="unidades"><option>unidad</option><option>kg</option><option>m²</option><option>saco</option></datalist></div>

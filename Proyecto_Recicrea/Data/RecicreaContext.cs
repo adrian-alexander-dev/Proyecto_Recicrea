@@ -150,6 +150,28 @@ public class RecicreaContext(DbContextOptions<RecicreaContext> options) : DbCont
             new CategoriaProducto { Id = 4, Nombre = "Abono" },
             new CategoriaProducto { Id = 5, Nombre = "Construcción" });
 
+        // Id 1 (Entrada) lo usa solo la recepción; los demás se registran a mano en Movimientos.
+        b.Entity<TipoMovimiento>().HasData(
+            new TipoMovimiento { Id = 1, Nombre = "Entrada", Signo = 1 },
+            new TipoMovimiento { Id = 2, Nombre = "Salida", Signo = -1 },
+            new TipoMovimiento { Id = 3, Nombre = "Pérdida", Signo = -1 },
+            new TipoMovimiento { Id = 4, Nombre = "Ajuste positivo", Signo = 1 },
+            new TipoMovimiento { Id = 5, Nombre = "Ajuste negativo", Signo = -1 });
+
+        // Reglas base por materia prima: A acepta, B acepta con limpieza, C rechaza (cubre cualquier valor).
+        var materias = new (int Id, decimal Pureza, decimal Contaminacion, string Ruta)[]
+        {
+            (1, 90, 5, "Lavado → trituración → extrusión/moldeo"), (2, 88, 6, "Lavado → trituración → moldeo"),
+            (3, 88, 6, "Lavado → trituración → moldeo"), (4, 70, 10, "Trituración → separación de acero y fibras → prensado"),
+            (5, 85, 3, "Mezcla → compostaje → maduración"), (6, 85, 3, "Mezcla → compostaje → maduración"),
+        };
+        b.Entity<ReglaClasificacion>().HasData(materias.SelectMany((m, i) => new[]
+        {
+            new ReglaClasificacion { Id = i * 3 + 1, MateriaPrimaId = m.Id, Grado = "A", PurezaDesde = m.Pureza, ContaminacionHasta = m.Contaminacion, Decision = DecisionClasificacion.Aceptar, RutaProceso = m.Ruta },
+            new ReglaClasificacion { Id = i * 3 + 2, MateriaPrimaId = m.Id, Grado = "B", PurezaDesde = m.Pureza - 10, ContaminacionHasta = m.Contaminacion + 5, Decision = DecisionClasificacion.Condicional, RutaProceso = "Limpieza adicional → " + m.Ruta },
+            new ReglaClasificacion { Id = i * 3 + 3, MateriaPrimaId = m.Id, Grado = "C", PurezaDesde = 0, ContaminacionHasta = 100, Decision = DecisionClasificacion.Rechazar },
+        }).ToArray());
+
         b.Entity<MateriaPrima>().HasData(
             new MateriaPrima { Id = 1, Codigo = "PET", Nombre = "Tereftalato de polietileno", Linea = LineaMaterial.Plastico, PurezaMinima = 90, ContaminacionMaxima = 5, Descripcion = "Botellas y envases transparentes" },
             new MateriaPrima { Id = 2, Codigo = "HDPE", Nombre = "Polietileno de alta densidad", Linea = LineaMaterial.Plastico, PurezaMinima = 88, ContaminacionMaxima = 6, Descripcion = "Envases de detergente, tapas" },
